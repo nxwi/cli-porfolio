@@ -120,6 +120,7 @@ const Welcome: React.FC<WelcomeProps> = ({ onHelpClick }) => {
         <RightSide>
           <MiniPreText>
 {`
+
        .---------------------------.
       /  [o] [o] [o]   NET-CORE    /|
      +----------------------------+ |
