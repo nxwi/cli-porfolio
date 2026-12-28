@@ -18,10 +18,11 @@ import { themes } from '../styles/theme';
 
 const TerminalWrapper = styled.div`
   padding: 1.25rem;
-  padding-top: 0.75rem;
+  padding-top: max(1rem, env(safe-area-inset-top));
   display: flex;
   flex-direction: column;
   height: 100vh;
+  height: 100dvh;
   overflow-y: auto;
 `;
 
@@ -109,14 +110,16 @@ const Terminal: React.FC<TerminalProps> = ({ setThemeName, activeThemeName: _act
     ]);
   }, []);
 
-  // Scroll to bottom whenever executions change
+  // Scroll to bottom when commands are executed (keep top visible on initial welcome load)
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (executions.length > 1) {
+      bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }
   }, [executions]);
 
-  // Keep focus on input
+  // Keep focus on input without scrolling past the top banner on mobile
   const focusInput = () => {
-    inputRef.current?.focus();
+    inputRef.current?.focus({ preventScroll: true });
   };
 
   useEffect(() => {
@@ -342,7 +345,6 @@ const Terminal: React.FC<TerminalProps> = ({ setThemeName, activeThemeName: _act
             value={inputVal}
             onChange={e => setInputVal(e.target.value)}
             onKeyDown={handleKeyDown}
-            autoFocus
             autoComplete="off"
             spellCheck="false"
           />
