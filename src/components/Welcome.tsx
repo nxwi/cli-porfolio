@@ -93,19 +93,22 @@ const Welcome: React.FC<WelcomeProps> = ({ onHelpClick }) => {
         <LeftSide>
           <PreText>
 {`
-   _   _                                  _   _     
-  | \\| | __ ___   ____ _ _ __   ___  ___| |_| |__  
-  |  \\| |/ _\` \\ \\ / / _\` | '_ \\ / _ \\/ _ \\ __| '_ \\ 
-  | |\\  | (_| |\\ V / (_| | | | |  __/  __/ |_| | | |
-  |_| \\_|\\__,_| \\_/ \\__,_|_| |_|\\___|\\___|\\__|_| |_|
+   _   _                 _ _     
+  | \\ | | __ _ _____      _(_) |__  
+  |  \\| |/ _\` / __\\ \\ /\\ / / | '_ \\ 
+  | |\\  | (_| \\__ \\\\ V  V /| | | | |
+  |_| \\_|\\__,_|___/ \\_/\\_/ |_|_| |_|
 `}
           </PreText>
-          <div>Hi I'm Navaneeth. I find bugs, build things, and spending unhealthy amounts of time with computers.</div>
+          <div>
+            <strong>NASWIH ABDURAHIMAN</strong> — IT SUPPORT &amp; NETWORK ENGINEER (Oman)
+          </div>
+          <div>Welcome to my interactive portfolio.</div>
           <Separator>----</Separator>
           <div>
             This is my main portfolio site:{" "}
-            <GUILink href="https://navnee1h.github.io/" target="_blank" rel="noopener noreferrer">
-              link
+            <GUILink href="https://naswih.netlify.app" target="_blank" rel="noopener noreferrer">
+              naswih.netlify.app
             </GUILink>
           </div>
 

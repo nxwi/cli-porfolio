@@ -19,15 +19,20 @@ const About: React.FC = () => {
   return (
     <Container data-testid="about">
       <p>
-        Hi, my name is <BoldSpan>Navaneeth M S</BoldSpan>
+        Hi! I&apos;m <BoldSpan>Naswih Abdurahiman</BoldSpan>, an <BoldSpan>IT Support Engineer</BoldSpan> based in Oman.
       </p>
       <p>
-        Cyber security researcher and <BoldSpan>Product security</BoldSpan> intern at HighRadius.
+        I have <BoldSpan>3+ years of experience</BoldSpan> working across IT infrastructure, network deployment, systems administration, and technical support.
       </p>
       <p>
-        Starting with no prior bug bounty experience, I reported vulnerabilities and received bounty from Google and Microsoft within two months.
+        I&apos;ve worked on infrastructure projects in hospitality, healthcare, and education, supporting networks, servers, CCTV systems, workstations, and other business-critical technologies.
       </p>
-      <p>Always learning, building and growing.</p>
+      <p>
+        Currently, I&apos;m working in retail IT at <BoldSpan>Nesto, Oman</BoldSpan>, handling day-to-day IT infrastructure operations, network administration, POS systems, CCTV, Wi-Fi, and troubleshooting across multiple locations.
+      </p>
+      <p>
+        I&apos;m exploring <BoldSpan>Microsoft Azure (AZ-104 preparation)</BoldSpan>, Linux server administration, and automation, and I enjoy fixing things and finding better ways to solve technical problems.
+      </p>
     </Container>
   );
 };

@@ -47,59 +47,34 @@ export interface Project {
 export const projectsList: Project[] = [
   {
     id: 1,
-    title: "PassLord",
-    desc: "Profile-based password wordlist generator for ethical hacking, security testing, and password auditing. Generates millions of intelligent password combinations.",
-    url: "https://github.com/navnee1h/passlord"
+    title: "Hotel Network Infrastructure",
+    desc: "LAN/WAN deployment and network infrastructure supporting 500+ users and 200+ devices, featuring Cisco CBS 350 switching, structured cabling, IP surveillance, and IP telephony.",
+    url: "https://naswih.netlify.app"
   },
-
   {
     id: 2,
-    title: "ADRoute",
-    desc: "Active Directory attack path visualization tool designed to support security assessments and attack path analysis.",
-    url: "https://github.com/navnee1h/ADRoute"
+    title: "Hospital Infrastructure Deployment",
+    desc: "Multi-floor infrastructure deployment across six floors and two basement levels, covering network cabling, CCTV (Honeywell NVR), Wi-Fi, nurse call, and communication systems.",
+    url: "https://naswih.netlify.app"
   },
-
   {
     id: 3,
-    title: "ClickJacking ",
-    desc: "Security awareness project demonstrating Clickjacking attacks and browser-based UI redressing techniques for educational purposes.",
-    url: "https://github.com/navnee1h/clickjacking"
+    title: "Retail Network Management",
+    desc: "Aruba access point and Wi-Fi administration, SSID configuration, staff/user access restrictions, MAC address filtering, and multi-location store network troubleshooting.",
+    url: "https://naswih.netlify.app"
   },
-
   {
     id: 4,
-    title: "Enterprise Password Security & Audit System",
-    desc: "Password auditing platform helping organizations identify weak and reused credentials to strengthen password security posture.",
-    url: "https://github.com/navnee1h/Security-audit-app"
+    title: "Network & IT Operations Automation",
+    desc: "Python and scripting experiments for IT operations, exploring practical ways to automate repetitive administrative and troubleshooting tasks.",
+    url: "https://github.com/nxwi"
   },
-
   {
     id: 5,
-    title: "Reverse IP Lookup",
-    desc: "OSINT utility that identifies websites hosted on the same server IP for reconnaissance and infrastructure mapping.",
-    url: "https://github.com/navnee1h/reverse_ip"
-  },
-
-  {
-    id: 6,
-    title: "ShutdownTrigger",
-    desc: "Webhook-driven Linux automation utility enabling remote shutdown execution for administration workflows.",
-    url: "https://github.com/navnee1h/ShutdownTrigger"
-  },
-
-  {
-    id: 7,
-    title: "Python File Upload Server",
-    desc: "Lightweight localhost file upload server with transfer monitoring and upload visibility features.",
-    url: "https://github.com/navnee1h/Python-file-upload-server"
-  },
-
-  {
-    id: 8,
-    title: "Terminal Portfolio",
-    desc: "Interactive terminal-inspired portfolio built using React and TypeScript with command-based navigation.",
-    url: "https://github.com/navnee1h/terminal-portfolio"
-  },
+    title: "Personal Web & Terminal Portfolio",
+    desc: "Building and maintaining personal web projects including this interactive terminal-inspired portfolio built with React and TypeScript.",
+    url: "https://github.com/nxwi/cli-porfolio"
+  }
 ];
 
 interface ProjectsProps {

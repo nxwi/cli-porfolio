@@ -45,30 +45,40 @@ const SkillItem = styled.li`
 
 const Skills: React.FC = () => {
   const skillsData = {
-    Technical: [
-      "Python",
-      "C",
-      "C++",
-      "SQL",
-      "HTML/CSS",
-      "Secure code review",
-      "Penetration testing & Exploitation",
-      "Cryptography",
-      "Cyber Laws & Compliance",
-      "IOT Security"
+    Networking: [
+      "TCP/IP, VLANs, DHCP, DNS",
+      "LAN/WAN Deployment",
+      "Wireless & Wi-Fi Administration",
+      "Network Troubleshooting"
     ],
-    Tools: [
-      "Wireshark",
-      "Nmap",
-      "Burpsuite",
-      "Prompt Engineering",
+    "Network Security": [
+      "Fortinet & Sophos",
+      "Firewall Policies",
+      "MAC Address Filtering",
+      "Network Access Restrictions"
     ],
-    "Devops & Platforms": [
-      "Linux",
-      "Git",
-      "Docker",
-      "SIEM Tools",
-      "IDS"
+    "Network Infrastructure": [
+      "Cisco, Aruba, TP-Link Omada",
+      "Structured Cabling",
+      "Deployment & Maintenance"
+    ],
+    Systems: [
+      "Windows & Windows Server",
+      "Active Directory",
+      "Linux (learning & lab practice)"
+    ],
+    "IT Support & Business": [
+      "POS Systems & LS Retail",
+      "SAP & Dynamics NAV",
+      "Printers, Scales & Price Checkers",
+      "CCTV & NVR Systems",
+      "Remote & On-site Support"
+    ],
+    "Cloud, Automation & Tools": [
+      "Microsoft Azure (AZ-104 prep)",
+      "Python, PowerShell & Batch",
+      "AnyDesk & Windows RDP",
+      "Git & GitHub"
     ]
   };
 

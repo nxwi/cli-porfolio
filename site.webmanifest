@@ -1,7 +1,7 @@
 {
-  "name": "Terminal Portfolio by SN",
-  "short_name": "Terminal",
-  "description": "Parsher's terminal portfolio website coded with ReactJS.",
+  "name": "Naswih Abdurahiman | Terminal Portfolio",
+  "short_name": "Naswih CLI",
+  "description": "Naswih Abdurahiman's interactive terminal portfolio.",
   "start_url": "/",
   "icons": [
     {

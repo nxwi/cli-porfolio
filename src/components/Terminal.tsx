@@ -10,6 +10,9 @@ import Socials from './commands/Socials';
 import Themes from './commands/Themes';
 import Time from './commands/Time';
 import Shortcuts from './commands/Shortcuts';
+import Experience from './commands/Experience';
+import Learning from './commands/Learning';
+import Awards from './commands/Awards';
 import Help, { commandsList } from './commands/Help';
 import { themes } from '../styles/theme';
 
@@ -77,7 +80,7 @@ const ErrorOutput = styled.div`
 
 const PromptPrefixComponent: React.FC = () => (
   <PromptPrefix>
-    <VisitorText>visitor</VisitorText>@<HostText>navnee1h.github.io</HostText>:~$
+    <VisitorText>visitor</VisitorText>@<HostText>naswih.netlify.app</HostText>:~$
   </PromptPrefix>
 );
 
@@ -159,8 +162,17 @@ const Terminal: React.FC<TerminalProps> = ({ setThemeName, activeThemeName }) =>
       case 'about':
         outputElement = args.length > 0 ? <ErrorOutput>Usage: about</ErrorOutput> : <About />;
         break;
+      case 'experience':
+        outputElement = args.length > 0 ? <ErrorOutput>Usage: experience</ErrorOutput> : <Experience />;
+        break;
       case 'education':
         outputElement = args.length > 0 ? <ErrorOutput>Usage: education</ErrorOutput> : <Education />;
+        break;
+      case 'learning':
+        outputElement = args.length > 0 ? <ErrorOutput>Usage: learning</ErrorOutput> : <Learning />;
+        break;
+      case 'awards':
+        outputElement = args.length > 0 ? <ErrorOutput>Usage: awards</ErrorOutput> : <Awards />;
         break;
       case 'projects':
         outputElement = <Projects args={args} />;
@@ -190,22 +202,14 @@ const Terminal: React.FC<TerminalProps> = ({ setThemeName, activeThemeName }) =>
         outputElement = args.length > 0 ? <ErrorOutput>Usage: whoami</ErrorOutput> : <EchoOutput>visitor</EchoOutput>;
         break;
       case 'pwd':
-        outputElement = args.length > 0 ? <ErrorOutput>Usage: pwd</ErrorOutput> : <EchoOutput>/home/navnee1h</EchoOutput>;
+        outputElement = args.length > 0 ? <ErrorOutput>Usage: pwd</ErrorOutput> : <EchoOutput>/home/naswih</EchoOutput>;
         break;
       case 'echo':
         outputElement = <EchoOutput>{args.join(' ')}</EchoOutput>;
         break;
-      case 'email':
-        if (args.length === 0) {
-          window.open('mailto:navaneethms182@gmail.com', '_self');
-          outputElement = <EchoOutput>navaneethms182@gmail.com</EchoOutput>;
-        } else {
-          outputElement = <ErrorOutput>Usage: email</ErrorOutput>;
-        }
-        break;
       case 'gui':
         if (args.length === 0) {
-          window.open('https://navnee1h.github.io/', '_blank');
+          window.open('https://naswih.netlify.app', '_blank');
           outputElement = null;
         } else {
           outputElement = <ErrorOutput>Usage: gui</ErrorOutput>;

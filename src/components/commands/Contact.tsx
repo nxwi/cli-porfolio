@@ -33,17 +33,48 @@ const ValueLink = styled.a`
   }
 `;
 
+const InfoText = styled.span`
+  color: ${({ theme }) => theme.colors.text[200]};
+`;
+
+const OpportunitiesBox = styled.div`
+  margin-top: 1rem;
+  color: ${({ theme }) => theme.colors.text[200]};
+  line-height: 1.5rem;
+`;
+
+const OpportunitiesTitle = styled.div`
+  color: ${({ theme }) => theme.colors.primary};
+  font-weight: bold;
+  margin-bottom: 0.25rem;
+`;
+
 const Contact: React.FC = () => {
   const contacts = [
     {
-      label: "Email",
-      value: "navaneethms182@gmail.com",
-      link: "mailto:navaneethms182@gmail.com"
+      label: "Name",
+      value: "Naswih Abdurahiman",
+      link: null
+    },
+    {
+      label: "Location",
+      value: "Oman",
+      link: null
+    },
+    {
+      label: "LinkedIn",
+      value: "linkedin.com/in/naswih",
+      link: "https://linkedin.com/in/naswih"
     },
     {
       label: "GitHub",
-      value: "github.com/navnee1h",
-      link: "https://github.com/navnee1h"
+      value: "github.com/nxwi",
+      link: "https://github.com/nxwi"
+    },
+    {
+      label: "Portfolio",
+      value: "naswih.netlify.app",
+      link: "https://naswih.netlify.app"
     }
   ];
 
@@ -53,12 +84,20 @@ const Contact: React.FC = () => {
         {contacts.map(({ label, value, link }) => (
           <ContactItem key={label}>
             <Label>{label}:</Label>
-            <ValueLink href={link} target="_blank" rel="noopener noreferrer">
-              {value}
-            </ValueLink>
+            {link ? (
+              <ValueLink href={link} target="_blank" rel="noopener noreferrer">
+                {value}
+              </ValueLink>
+            ) : (
+              <InfoText>{value}</InfoText>
+            )}
           </ContactItem>
         ))}
       </ContactList>
+      <OpportunitiesBox>
+        <OpportunitiesTitle>Open to Opportunities:</OpportunitiesTitle>
+        <div>IT Support • Network Engineering • Systems Administration • IT Infrastructure • Cloud Infrastructure</div>
+      </OpportunitiesBox>
     </Container>
   );
 };

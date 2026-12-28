@@ -43,24 +43,26 @@ function padSpaces(tabCount: number) {
 }
 
 export const commandsList = [
-  { cmd: "about", desc: "about navaneeth", tab: 4 },
+  { cmd: "about", desc: "about Naswih Abdurahiman", tab: 4 },
+  { cmd: "awards", desc: "achievements and awards", tab: 3 },
   { cmd: "clear", desc: "clear the terminal", tab: 4 },
+  { cmd: "contact", desc: "show contact information", tab: 3 },
   { cmd: "echo", desc: "print out anything", tab: 5 },
-  { cmd: "education", desc: "my education background", tab: 2 },
-  { cmd: "email", desc: "send an email to me", tab: 4 },
-  { cmd: "gui", desc: "go to my portfolio in GUI", tab: 5 },
+  { cmd: "education", desc: "academic background", tab: 2 },
+  { cmd: "experience", desc: "work experience", tab: 1 },
+  { cmd: "gui", desc: "open main portfolio site", tab: 5 },
   { cmd: "help", desc: "check available commands", tab: 5 },
   { cmd: "history", desc: "view command history", tab: 3 },
-  { cmd: "projects", desc: "view projects that I've coded", tab: 2 },
+  { cmd: "learning", desc: "current learning journey", tab: 2 },
+  { cmd: "projects", desc: "infrastructure & web projects", tab: 2 },
   { cmd: "pwd", desc: "print current working directory", tab: 5 },
-  { cmd: "socials", desc: "check out my social accounts", tab: 3 },
+  { cmd: "shortcuts", desc: "show keyboard shortcuts", tab: 2 },
+  { cmd: "skills", desc: "show technical skills", tab: 4 },
+  { cmd: "socials", desc: "check out social profiles", tab: 3 },
   { cmd: "themes", desc: "check available themes", tab: 4 },
-  { cmd: "welcome", desc: "display hero section", tab: 3 },
-  { cmd: "whoami", desc: "about current user", tab: 4 },
-  { cmd: "skills", desc: "show my technical skills", tab: 4 },
-  { cmd: "contact", desc: "show contact information", tab: 3 },
   { cmd: "time", desc: "show current time", tab: 5 },
-  { cmd: "shortcuts", desc: "show keyboard shortcuts", tab: 2 }
+  { cmd: "welcome", desc: "display hero section", tab: 3 },
+  { cmd: "whoami", desc: "about current user", tab: 4 }
 ];
 
 const Help: React.FC = () => {

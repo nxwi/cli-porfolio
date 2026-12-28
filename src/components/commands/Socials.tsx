@@ -42,18 +42,18 @@ export interface Social {
 export const socialsList: Social[] = [
   {
     id: 1,
-    title: "GitHub",
-    url: "https://github.com/navnee1h"
+    title: "LinkedIn",
+    url: "https://linkedin.com/in/naswih"
   },
   {
     id: 2,
-    title: "LinkedIn",
-    url: "https://linkedin.com/in/navnee1h/"
+    title: "GitHub",
+    url: "https://github.com/nxwi"
   },
   {
     id: 3,
     title: "Portfolio",
-    url: "https://navnee1h.github.io/"
+    url: "https://naswih.netlify.app"
   }
 ];
 

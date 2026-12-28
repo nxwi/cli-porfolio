@@ -27,16 +27,12 @@ const Item = styled.div`
 const Education: React.FC = () => {
   const educationList = [
     {
-      title: "Product Security Intern",
-      desc: "HighRadius | 2026 April - Present"
+      title: "Bachelor of Science - Computer Science",
+      desc: "SAFI Institute of Advanced Study"
     },
     {
-      title: "B.Sc Cyber Forensics",
-      desc: "MG University | 2023 - 2026"
-    },
-    {
-      title: "Continuous Learning",
-      desc: "CTFs, Bug bounty, security projects, and independent research"
+      title: "Additional Study & Labs",
+      desc: "Data Science, Microsoft Azure Administration (AZ-104 preparation), Linux Server Administration, Networking & Infrastructure Labs"
     }
   ];
   return (
