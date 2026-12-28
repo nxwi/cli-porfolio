@@ -89,7 +89,7 @@ interface TerminalProps {
   activeThemeName: string;
 }
 
-const Terminal: React.FC<TerminalProps> = ({ setThemeName, activeThemeName }) => {
+const Terminal: React.FC<TerminalProps> = ({ setThemeName, activeThemeName: _activeThemeName }) => {
   const [executions, setExecutions] = useState<Array<{ id: string; command: string; output: React.ReactNode }>>([]);
   const [inputVal, setInputVal] = useState('');
   const [cmdHistory, setCmdHistory] = useState<string[]>([]);

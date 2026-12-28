@@ -1,115 +1,65 @@
-# 🖥️ Terminal Portfolio – Navaneeth M S
+# Naswih Abdurahiman — CLI Portfolio
 
-Welcome to my terminal-inspired portfolio website! This project is a fully interactive, terminal-style personal site built using modern web technologies. It mimics the experience of using a real command-line interface (CLI) directly in the browser.
+An interactive terminal-inspired portfolio for **Naswih Abdurahiman**, an IT Support & Network Engineer based in Oman. Built with React, TypeScript, Vite, and styled-components, designed to work like a command-line interface right in the browser.
 
----
-
-## 🚀 Features
-
-- Terminal-style UI with real command input
-- Custom commands:
-  - `about` — Learn about me
-  - `projects` — View my projects and work
-  - `contact` — How to get in touch
-  - `help` — List all available commands
-  - `clear` — Clear the terminal screen
-  - `skills` — View categorized technical skills
-  - `themes` — Switch between 7 custom terminal themes
-  - `shortcuts` — View built-in keyboard hotkeys
-  - `time` — Show current date, time, and timezone
-- ASCII art welcome screen
-- Responsive and keyboard-friendly design
-- Built with React and TypeScript
+Live site: [naswih.com](https://naswih.com)
 
 ---
 
-## 🧠 Tech Stack
+## Features
 
-- **React** + **TypeScript** for UI and logic
-- **Styled-components** for styling
-- Custom command parser and terminal emulation
-- Deployment-ready for platforms like GitHub Pages, Vercel, or Netlify
-
----
-
-## 📁 Project Structure
-
-```
-src/
-├── components/          # Custom components
-│   ├── commands/          # Command components (About, Help, Projects, etc.)
-│   ├── Terminal.tsx       # Terminal UI, keyboard events and input handling
-│   └── Welcome.tsx        # Welcome screen with ASCII art
-├── styles/                # Styled-components and global styles
-├── App.tsx                # Root app component
-└── main.tsx               # Entry point
-```
+- Interactive terminal UI with command history (`↑` / `↓`), `Tab` autocomplete, `Ctrl + L` clear, and `Ctrl + C` cancel
+- Custom portfolio commands:
+  - `about` — Background and current role
+  - `experience` — Work experience across retail, hospitality, and healthcare IT
+  - `skills` — Networking, security, infrastructure, systems, and cloud/automation skills
+  - `projects` — Infrastructure deployments and web/automation projects
+  - `education` — Academic background and labs
+  - `learning` — Active learning areas (AZ-104, Linux, DevOps)
+  - `awards` — Meta Spark AR Effects awards
+  - `contact` — Contact info and open opportunities
+  - `socials` — LinkedIn, GitHub, and portfolio links
+  - `themes` — Switch between 7 terminal color themes
+  - `help`, `shortcuts`, `time`, `gui`, `welcome`, `whoami`, `pwd`, `echo`, `history`, `clear`
 
 ---
 
-## 📦 Getting Started
+## Tech Stack
 
-### Prerequisites
-Make sure you have **Node.js** (version 18+ recommended) and **npm** installed on your system.
+- **React 18** + **TypeScript**
+- **Vite 6**
+- **styled-components**
+- **Cloudflare Workers** (`wrangler.jsonc`) for static asset hosting
 
-### Installation
-1. Install dependencies inside the project folder:
+---
+
+## Getting Started
+
+1. Install dependencies:
    ```bash
    npm install
    ```
 
-2. Start the local Vite development server:
+2. Start the local development server:
    ```bash
    npm run dev
    ```
 
-3. Open your browser at **`http://localhost:5173/terminal-portfolio/`** (or the port shown by Vite).
-
----
-
-## 🌐 Deploying to GitHub Pages (Automated Setup)
-
-This repository is configured with an automated CI/CD pipeline inside `.github/workflows/deploy.yml` to deploy seamlessly to GitHub Pages.
-
-To launch your site live:
-1. Commit and push the files to your repository on the `main` branch:
+3. Build for production:
    ```bash
-   git add .
-   git commit -m "Configure modern React Vite setup"
-   git push origin main
+   npm run build
    ```
-2. Go to your repository settings on GitHub.
-3. Click on **Pages** in the left sidebar.
-4. Under **Build and deployment** -> **Source**, select **GitHub Actions** from the dropdown menu.
-5. The GitHub Action will automatically run, build, and deploy your terminal portfolio to your public GitHub pages domain!
 
 ---
 
-## 🌐 Live Demo
+## Contact
 
-[click this link](https://navnee1h.github.io/terminal-portfolio/)
-
----
-
-## 🙋‍♂️ About Me
-
-Hi! I’m **Navaneeth M S**, a cyber forensics student and tech enthusiast passionate about building cool and secure software projects. This terminal portfolio is my way of showcasing my skills in a fun, interactive way!
+- **Website:** [naswih.com](https://naswih.com)
+- **LinkedIn:** [linkedin.com/in/naswih](https://linkedin.com/in/naswih)
+- **GitHub:** [github.com/nxwi](https://github.com/nxwi)
 
 ---
 
-## 📫 Contact
+## Credits
 
-- Email: [navaneethms182@gmail.com](mailto:navaneethms182@gmail.com)  
-- LinkedIn: [linkedin.com/in/navnee1h](https://linkedin.com/in/navnee1h)  
-- GitHub: [github.com/navnee1h](https://github.com/navnee1h)
-
----
-
-## 🎨 Screenshot
-
-![Portfolio Screenshot](./screenshot.png)
-
----
-Special credits to [parsherr](https://github.com/parsherr) for creating the original Ubuntu version of this project.
----
-> Built with ❤️ by Navaneeth M S
+Originally forked from [Navaneeth M S](https://github.com/navnee1h), with special credit to [parsherr](https://github.com/parsherr) for the original Ubuntu-inspired terminal portfolio design.

@@ -38,9 +38,7 @@ const Shortcuts: React.FC = () => {
     { key: "Ctrl + L", description: "Clear the terminal" },
     { key: "Ctrl + C", description: "Cancel the running command" },
     { key: "↑", description: "Previous command" },
-    { key: "↓", description: "Next command" },
-    { key: "Ctrl + U", description: "Clear the Line" },
-    { key: "Ctrl + W", description: "Delete the last word" }
+    { key: "↓", description: "Next command" }
   ];
 
   return (

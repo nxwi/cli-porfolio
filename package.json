@@ -1,5 +1,5 @@
 {
-  "name": "terminal-portfolio",
+  "name": "naswih-cli-portfolio",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -16,7 +16,6 @@
   "devDependencies": {
     "@types/react": "^18.2.55",
     "@types/react-dom": "^18.2.19",
-    "@types/styled-components": "^5.1.34",
     "@vitejs/plugin-react": "^4.7.0",
     "typescript": "^5.2.2",
     "vite": "^6.4.6"

@@ -76,7 +76,7 @@ const Help: React.FC = () => {
         </CmdItem>
       ))}
       <KeyboardHelp>
-        <div>Tab or Ctrl + i =&gt; Autocompletes the command</div>
+        <div>Tab =&gt; Autocompletes the command</div>
         <div>Up Arrow =&gt; Go back to previous command</div>
         <div>Ctrl + l =&gt; Clear the terminal</div>
       </KeyboardHelp>
