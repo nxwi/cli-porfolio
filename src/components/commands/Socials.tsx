@@ -53,7 +53,7 @@ export const socialsList: Social[] = [
   {
     id: 3,
     title: "Portfolio",
-    url: "https://naswih.netlify.app"
+    url: "https://naswih.com"
   }
 ];
 

@@ -73,8 +73,8 @@ const Contact: React.FC = () => {
     },
     {
       label: "Portfolio",
-      value: "naswih.netlify.app",
-      link: "https://naswih.netlify.app"
+      value: "naswih.com",
+      link: "https://naswih.com"
     }
   ];
 

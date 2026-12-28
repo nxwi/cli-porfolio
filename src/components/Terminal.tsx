@@ -80,7 +80,7 @@ const ErrorOutput = styled.div`
 
 const PromptPrefixComponent: React.FC = () => (
   <PromptPrefix>
-    <VisitorText>visitor</VisitorText>@<HostText>naswih.netlify.app</HostText>:~$
+    <VisitorText>visitor</VisitorText>@<HostText>naswih.com</HostText>:~$
   </PromptPrefix>
 );
 
@@ -209,7 +209,7 @@ const Terminal: React.FC<TerminalProps> = ({ setThemeName, activeThemeName }) =>
         break;
       case 'gui':
         if (args.length === 0) {
-          window.open('https://naswih.netlify.app', '_blank');
+          window.open('https://naswih.com', '_blank');
           outputElement = null;
         } else {
           outputElement = <ErrorOutput>Usage: gui</ErrorOutput>;

@@ -49,19 +49,19 @@ export const projectsList: Project[] = [
     id: 1,
     title: "Hotel Network Infrastructure",
     desc: "LAN/WAN deployment and network infrastructure supporting 500+ users and 200+ devices, featuring Cisco CBS 350 switching, structured cabling, IP surveillance, and IP telephony.",
-    url: "https://naswih.netlify.app"
+    url: "https://naswih.com"
   },
   {
     id: 2,
     title: "Hospital Infrastructure Deployment",
     desc: "Multi-floor infrastructure deployment across six floors and two basement levels, covering network cabling, CCTV (Honeywell NVR), Wi-Fi, nurse call, and communication systems.",
-    url: "https://naswih.netlify.app"
+    url: "https://naswih.com"
   },
   {
     id: 3,
     title: "Retail Network Management",
     desc: "Aruba access point and Wi-Fi administration, SSID configuration, staff/user access restrictions, MAC address filtering, and multi-location store network troubleshooting.",
-    url: "https://naswih.netlify.app"
+    url: "https://naswih.com"
   },
   {
     id: 4,

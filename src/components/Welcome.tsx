@@ -101,14 +101,13 @@ const Welcome: React.FC<WelcomeProps> = ({ onHelpClick }) => {
 ].join("\n")}
           </PreText>
           <div>
-            <strong>NASWIH ABDURAHIMAN</strong> — IT SUPPORT &amp; NETWORK ENGINEER (Oman)
+            Hey, I&apos;m Naswih. I build networks, troubleshoot problems, and occasionally break things just to understand how they work.
           </div>
-          <div>Welcome to my interactive portfolio.</div>
           <Separator>----</Separator>
           <div>
             This is my main portfolio site:{" "}
-            <GUILink href="https://naswih.netlify.app" target="_blank" rel="noopener noreferrer">
-              naswih.netlify.app
+            <GUILink href="https://naswih.com" target="_blank" rel="noopener noreferrer">
+              naswih.com
             </GUILink>
           </div>
 
