@@ -95,7 +95,8 @@ const Terminal: React.FC<TerminalProps> = ({ setThemeName, activeThemeName: _act
   const [inputVal, setInputVal] = useState('');
   const [cmdHistory, setCmdHistory] = useState<string[]>([]);
   const [historyIndex, setHistoryIndex] = useState(-1);
-  
+
+  const cmdHistoryRef = useRef<string[]>([]);
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -144,8 +145,9 @@ const Terminal: React.FC<TerminalProps> = ({ setThemeName, activeThemeName: _act
       return;
     }
 
-    // Add to history
-    setCmdHistory(prev => [trimmed, ...prev]);
+    // Add to history (keep ref in sync for clickable Help/Welcome closures)
+    cmdHistoryRef.current = [trimmed, ...cmdHistoryRef.current];
+    setCmdHistory(cmdHistoryRef.current);
     setHistoryIndex(-1);
 
     const parts = trimmed.split(/\s+/);
@@ -404,15 +406,22 @@ const Terminal: React.FC<TerminalProps> = ({ setThemeName, activeThemeName: _act
         }
         break;
       case 'history':
-        if (args.length > 0) {
-          outputElement = <ErrorOutput>Usage: history</ErrorOutput>;
+        if (args.length === 1 && args[0] === '-c') {
+          cmdHistoryRef.current = [];
+          setCmdHistory([]);
+          setHistoryIndex(-1);
+          outputElement = <EchoOutput>History cleared.</EchoOutput>;
+        } else if (args.length > 0) {
+          outputElement = <ErrorOutput>Usage: history [-c]</ErrorOutput>;
         } else {
+          const ordered = cmdHistoryRef.current.slice().reverse();
           outputElement = (
             <EchoOutput>
-              {cmdHistory.slice().reverse().map((h, i) => (
-                <div key={i}>{h}</div>
+              {ordered.map((h, i) => (
+                <div key={i}>
+                  {String(i + 1).padStart(2, '\u00A0')}&nbsp;&nbsp;{h}
+                </div>
               ))}
-              <div>history</div>
             </EchoOutput>
           );
         }
