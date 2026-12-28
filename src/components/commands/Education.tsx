@@ -6,44 +6,34 @@ const Container = styled.div`
   margin-bottom: 0.75rem;
 `;
 
-const Header = styled.div`
-  margin-bottom: 0.75rem;
-`;
-
 const Item = styled.div`
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 
   .title {
     font-weight: 700;
-    margin-bottom: 0.275rem;
+    margin-bottom: 0.25rem;
     color: ${({ theme }) => theme.colors.primary};
   }
 
-  .desc {
+  .institution {
     color: ${({ theme }) => theme.colors.text[200]};
+    margin-bottom: 0.15rem;
+  }
+
+  .meta {
+    color: ${({ theme }) => theme.colors.secondary};
+    font-size: 0.9rem;
   }
 `;
 
 const Education: React.FC = () => {
-  const educationList = [
-    {
-      title: "Bachelor of Science - Computer Science",
-      desc: "SAFI Institute of Advanced Study"
-    },
-    {
-      title: "Additional Study & Labs",
-      desc: "Data Science, Microsoft Azure Administration (AZ-104 preparation), Linux Server Administration, Networking & Infrastructure Labs"
-    }
-  ];
   return (
     <Container data-testid="education">
-      <Header>Here is my education background!</Header>
-      {educationList.map(({ title, desc }) => (
-        <Item key={title}>
-          <div className="title">{title}</div>
-          <div className="desc">{desc}</div>
-        </Item>
-      ))}
+      <Item>
+        <div className="title">Bachelor of Science (BSc) – Computer Science</div>
+        <div className="institution">SAFI Institute of Advanced Study (SIAS)</div>
+        <div className="meta">Kerala, India | Graduated: November 2024</div>
+      </Item>
     </Container>
   );
 };

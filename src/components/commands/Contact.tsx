@@ -4,6 +4,7 @@ import styled from 'styled-components';
 const Container = styled.div`
   margin-top: 0.25rem;
   margin-bottom: 0.75rem;
+  max-width: 680px;
 `;
 
 const ContactList = styled.div`
@@ -13,7 +14,8 @@ const ContactList = styled.div`
 const ContactItem = styled.div`
   display: flex;
   align-items: center;
-  margin: 0.5rem 0;
+  flex-wrap: wrap;
+  margin: 0.45rem 0;
 `;
 
 const Label = styled.span`
@@ -26,7 +28,7 @@ const Label = styled.span`
 const ValueLink = styled.a`
   color: ${({ theme }) => theme.colors.text[200]};
   text-decoration: none;
-  
+
   &:hover {
     color: ${({ theme }) => theme.colors.secondary};
     text-decoration: underline;
@@ -37,29 +39,23 @@ const InfoText = styled.span`
   color: ${({ theme }) => theme.colors.text[200]};
 `;
 
-const OpportunitiesBox = styled.div`
-  margin-top: 1rem;
+const Availability = styled.div`
+  margin-top: 0.9rem;
   color: ${({ theme }) => theme.colors.text[200]};
   line-height: 1.5rem;
-`;
-
-const OpportunitiesTitle = styled.div`
-  color: ${({ theme }) => theme.colors.primary};
-  font-weight: bold;
-  margin-bottom: 0.25rem;
 `;
 
 const Contact: React.FC = () => {
   const contacts = [
     {
-      label: "Name",
-      value: "Naswih Abdurahiman",
+      label: "Location",
+      value: "Barka, Oman",
       link: null
     },
     {
-      label: "Location",
-      value: "Oman",
-      link: null
+      label: "Email",
+      value: "hi@naswih.com",
+      link: "mailto:hi@naswih.com"
     },
     {
       label: "LinkedIn",
@@ -75,6 +71,11 @@ const Contact: React.FC = () => {
       label: "Portfolio",
       value: "naswih.com",
       link: "https://naswih.com"
+    },
+    {
+      label: "Resume",
+      value: "resume.naswih.com",
+      link: "https://resume.naswih.com"
     }
   ];
 
@@ -94,10 +95,10 @@ const Contact: React.FC = () => {
           </ContactItem>
         ))}
       </ContactList>
-      <OpportunitiesBox>
-        <OpportunitiesTitle>Open to Opportunities:</OpportunitiesTitle>
-        <div>IT Support • Network Engineering • Systems Administration • IT Infrastructure • Cloud Infrastructure</div>
-      </OpportunitiesBox>
+      <Availability>
+        Open to IT Support, Network Engineering, Systems Administration, and Infrastructure
+        opportunities internationally.
+      </Availability>
     </Container>
   );
 };

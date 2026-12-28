@@ -128,7 +128,7 @@ const Welcome: React.FC<WelcomeProps> = ({ onHelpClick }) => {
      |  eth0 : UP    1000Mbps     | |
      |  wlan : UP    Aruba-AP     | |
      |  fw   : ACTIVE (Forti/Soph)| |
-     |  azure: AZ-104 [LAB]       | |
+     |  azure: AZ-104 [STUDY]     | |
      |  ========================  | |
      |  > ssh visitor@naswih.com  | |
      |  > status: ONLINE [OMAN]   | |

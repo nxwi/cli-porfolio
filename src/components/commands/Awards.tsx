@@ -9,7 +9,7 @@ const Container = styled.div`
 const Header = styled.div`
   color: ${({ theme }) => theme.colors.primary};
   font-weight: 700;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.4rem;
 `;
 
 const List = styled.ul`
@@ -33,18 +33,12 @@ const Item = styled.li`
 `;
 
 const Awards: React.FC = () => {
-  const awards = [
-    "Meta Spark Worlds AR Effects Winner",
-    "Meta Spark Playtime AR Effects Winner"
-  ];
-
   return (
     <Container data-testid="awards">
-      <Header>Awards &amp; Achievements</Header>
+      <Header>2× Meta Spark AR Effects Awards Winner</Header>
       <List>
-        {awards.map((award) => (
-          <Item key={award}>{award}</Item>
-        ))}
+        <Item>Meta Spark Playtime AR Effects Winner</Item>
+        <Item>Meta Spark Worlds AR Effects Winner</Item>
       </List>
     </Container>
   );

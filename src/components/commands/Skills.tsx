@@ -8,19 +8,19 @@ const Container = styled.div`
 
 const SkillsGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 1rem;
-  margin: 1rem 0;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.25rem;
+  margin: 0.75rem 0;
 `;
 
 const CategoryBox = styled.div`
-  margin-bottom: 1rem;
+  margin-bottom: 0.5rem;
 `;
 
 const CategoryTitle = styled.h3`
   color: ${({ theme }) => theme.colors.primary};
   margin-bottom: 0.5rem;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
 `;
 
 const SkillList = styled.ul`
@@ -34,7 +34,7 @@ const SkillItem = styled.li`
   margin: 0.25rem 0;
   display: flex;
   align-items: center;
-  
+
   &:before {
     content: ">";
     color: ${({ theme }) => theme.colors.secondary};
@@ -46,39 +46,46 @@ const SkillItem = styled.li`
 const Skills: React.FC = () => {
   const skillsData = {
     Networking: [
-      "TCP/IP, VLANs, DHCP, DNS",
-      "LAN/WAN Deployment",
-      "Wireless & Wi-Fi Administration",
-      "Network Troubleshooting"
+      "TCP/IP",
+      "DNS",
+      "DHCP",
+      "VLANs",
+      "STP",
+      "VPN (IPsec/SSL)",
+      "Routing",
+      "SNMP",
+      "Wi-Fi (802.11)",
+      "Structured Cabling"
     ],
-    "Network Security": [
-      "Fortinet & Sophos",
-      "Firewall Policies",
-      "MAC Address Filtering",
-      "Network Access Restrictions"
+    "Networking & Security": [
+      "Cisco Routers & Switches",
+      "Aruba",
+      "Ubiquiti",
+      "Fortinet",
+      "Sophos",
+      "TP-Link Omada"
     ],
-    "Network Infrastructure": [
-      "Cisco, Aruba, TP-Link Omada",
-      "Structured Cabling",
-      "Deployment & Maintenance"
+    "Systems & Support": [
+      "Windows",
+      "macOS",
+      "Linux (CLI)",
+      "AnyDesk",
+      "Windows Remote Desktop",
+      "PuTTY"
     ],
-    Systems: [
-      "Windows & Windows Server",
-      "Active Directory",
-      "Linux (learning & lab practice)"
+    "Retail IT & Infrastructure": [
+      "POS Systems",
+      "LS Retail",
+      "SAP",
+      "Microsoft Dynamics NAV",
+      "CCTV & IP Cameras",
+      "NVR/DVR (Honeywell, Dahua)",
+      "Printers & Peripheral Devices"
     ],
-    "IT Support & Business": [
-      "POS Systems & LS Retail",
-      "SAP & Dynamics NAV",
-      "Printers, Scales & Price Checkers",
-      "CCTV & NVR Systems",
-      "Remote & On-site Support"
-    ],
-    "Cloud, Automation & Tools": [
-      "Microsoft Azure (AZ-104 prep)",
-      "Python, PowerShell & Batch",
-      "AnyDesk & Windows RDP",
-      "Git & GitHub"
+    "Tools & Automation": [
+      "Python (Scripting)",
+      "Git",
+      "Cisco Packet Tracer"
     ]
   };
 

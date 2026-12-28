@@ -49,26 +49,28 @@ function padSpaces(tabCount: number) {
 
 export const commandsList = [
   { cmd: "about", desc: "about Naswih Abdurahiman", tab: 4 },
-  { cmd: "awards", desc: "achievements and awards", tab: 3 },
+  { cmd: "awards", desc: "awards and achievements", tab: 3 },
   { cmd: "clear", desc: "clear the terminal", tab: 4 },
-  { cmd: "contact", desc: "show contact information", tab: 3 },
+  { cmd: "contact", desc: "contact info and availability", tab: 3 },
   { cmd: "echo", desc: "print out anything", tab: 5 },
-  { cmd: "education", desc: "academic background", tab: 2 },
-  { cmd: "experience", desc: "work experience", tab: 1 },
-  { cmd: "gui", desc: "open main portfolio site", tab: 5 },
-  { cmd: "help", desc: "check available commands", tab: 5 },
+  { cmd: "education", desc: "academic qualification", tab: 2 },
+  { cmd: "email", desc: "send an email to hi@naswih.com", tab: 4 },
+  { cmd: "experience", desc: "work experience history", tab: 1 },
+  { cmd: "gui", desc: "open main portfolio (naswih.com)", tab: 5 },
+  { cmd: "help", desc: "show available commands", tab: 5 },
   { cmd: "history", desc: "view command history", tab: 3 },
-  { cmd: "learning", desc: "current learning journey", tab: 2 },
+  { cmd: "learning", desc: "ongoing learning and labs", tab: 2 },
   { cmd: "ls", desc: "list directory contents", tab: 5 },
   { cmd: "projects", desc: "infrastructure & web projects", tab: 2 },
   { cmd: "pwd", desc: "print current working directory", tab: 5 },
+  { cmd: "resume", desc: "open or download resume", tab: 3 },
   { cmd: "shortcuts", desc: "show keyboard shortcuts", tab: 2 },
-  { cmd: "skills", desc: "show technical skills", tab: 4 },
-  { cmd: "socials", desc: "check out social profiles", tab: 3 },
-  { cmd: "themes", desc: "check available themes", tab: 4 },
+  { cmd: "skills", desc: "categorized technical skills", tab: 4 },
+  { cmd: "socials", desc: "open social profiles", tab: 3 },
+  { cmd: "themes", desc: "switch terminal color theme", tab: 4 },
   { cmd: "time", desc: "show current time", tab: 5 },
-  { cmd: "welcome", desc: "display hero section", tab: 3 },
-  { cmd: "whoami", desc: "about current user", tab: 4 }
+  { cmd: "welcome", desc: "display welcome banner", tab: 3 },
+  { cmd: "whoami", desc: "show current session info", tab: 4 }
 ];
 
 interface HelpProps {

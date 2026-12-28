@@ -202,10 +202,52 @@ const Terminal: React.FC<TerminalProps> = ({ setThemeName, activeThemeName: _act
         outputElement = args.length > 0 ? <ErrorOutput>Usage: welcome</ErrorOutput> : <Welcome onHelpClick={handleHelpClick} />;
         break;
       case 'whoami':
-        outputElement = args.length > 0 ? <ErrorOutput>Usage: whoami</ErrorOutput> : <EchoOutput>visitor</EchoOutput>;
+        outputElement =
+          args.length > 0 ? (
+            <ErrorOutput>Usage: whoami</ErrorOutput>
+          ) : (
+            <EchoOutput>
+              visitor — exploring Naswih Abdurahiman (IT Support &amp; Infrastructure Engineer, Barka, Oman)
+            </EchoOutput>
+          );
         break;
       case 'pwd':
         outputElement = args.length > 0 ? <ErrorOutput>Usage: pwd</ErrorOutput> : <EchoOutput>/home/naswih</EchoOutput>;
+        break;
+      case 'email':
+        if (args.length === 0) {
+          window.open('mailto:hi@naswih.com', '_self');
+          outputElement = (
+            <EchoOutput>
+              Opening mail client:{' '}
+              <a href="mailto:hi@naswih.com" style={{ color: 'inherit', textDecoration: 'underline' }}>
+                hi@naswih.com
+              </a>
+            </EchoOutput>
+          );
+        } else {
+          outputElement = <ErrorOutput>Usage: email</ErrorOutput>;
+        }
+        break;
+      case 'resume':
+        if (args.length === 0) {
+          window.open('https://resume.naswih.com', '_blank', 'noopener,noreferrer');
+          outputElement = (
+            <EchoOutput>
+              Opening resume:{' '}
+              <a
+                href="https://resume.naswih.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: 'inherit', textDecoration: 'underline' }}
+              >
+                https://resume.naswih.com
+              </a>
+            </EchoOutput>
+          );
+        } else {
+          outputElement = <ErrorOutput>Usage: resume</ErrorOutput>;
+        }
         break;
       case 'ls': {
         const showAll = args.some(a => a === '-a' || a === '-la' || a === '-al');

@@ -4,23 +4,26 @@ import styled from 'styled-components';
 const Container = styled.div`
   margin-top: 0.25rem;
   margin-bottom: 0.75rem;
-`;
-
-const SectionHeader = styled.div`
-  color: ${({ theme }) => theme.colors.secondary};
-  font-weight: bold;
-  margin-top: 0.75rem;
-  margin-bottom: 0.5rem;
+  max-width: 720px;
 `;
 
 const RoleItem = styled.div`
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
+`;
+
+const RoleHeader = styled.div`
+  margin-bottom: 0.35rem;
 `;
 
 const RoleTitle = styled.div`
   font-weight: 700;
   color: ${({ theme }) => theme.colors.primary};
-  margin-bottom: 0.25rem;
+`;
+
+const RoleMeta = styled.div`
+  color: ${({ theme }) => theme.colors.secondary};
+  font-size: 0.9rem;
+  margin-top: 0.15rem;
 `;
 
 const BulletList = styled.ul`
@@ -31,8 +34,8 @@ const BulletList = styled.ul`
 
 const Bullet = styled.li`
   color: ${({ theme }) => theme.colors.text[200]};
-  margin: 0.2rem 0;
-  line-height: 1.4rem;
+  margin: 0.25rem 0;
+  line-height: 1.45rem;
   display: flex;
   align-items: flex-start;
 
@@ -47,70 +50,63 @@ const Bullet = styled.li`
 const Experience: React.FC = () => {
   const experiences = [
     {
-      section: "CURRENT ROLE",
-      roles: [
-        {
-          title: "IT Support — Nesto, Oman",
-          bullets: [
-            "Managing store IT infrastructure and daily operations.",
-            "Maintaining LAN, Wi-Fi, Aruba access points, and firewall policies.",
-            "Supporting POS systems, LS Retail, SAP, and Microsoft Dynamics NAV.",
-            "Troubleshooting printers, scales, price checkers, and CCTV systems.",
-            "Providing remote and on-site support across multiple stores.",
-            "Monitoring system operations and coordinating with head office.",
-            "Supporting workstations, network devices, and business-critical store systems."
-          ]
-        }
+      position: "IT Support Engineer",
+      company: "Nesto Group",
+      location: "Oman",
+      duration: "March 2026 – Present",
+      bullets: [
+        "Manage daily IT operations, supporting POS terminals, computers, printers, weighing scales, price checkers, CCTV, and network infrastructure.",
+        "Configure and maintain Aruba access points, including SSIDs, MAC filtering, and staff network access.",
+        "Troubleshoot network connectivity and Wi-Fi coverage issues.",
+        "Monitor server jobs for price updates and transaction transfers to head office.",
+        "Support POS updates and troubleshooting.",
+        "Provide remote IT support to two additional stores using AnyDesk and Windows Remote Desktop.",
+        "Support SAP, LS Retail, and Microsoft Dynamics NAV, handling basic application issues and troubleshooting."
       ]
     },
     {
-      section: "PREVIOUS EXPERIENCE (NETWORK ENGINEERING / TECHNICAL SUPPORT)",
-      roles: [
-        {
-          title: "Westway Hotel",
-          bullets: [
-            "Worked on LAN/WAN infrastructure supporting 500+ users and 200+ devices.",
-            "Worked with Cisco CBS 350 switches and supervised structured cabling work.",
-            "Supported Honeywell NVR, IP surveillance systems, and IP telephony infrastructure."
-          ]
-        },
-        {
-          title: "Iqraa Hospital, Calicut",
-          bullets: [
-            "Supported infrastructure deployment across six floors and two basement levels.",
-            "Coordinated a team of 10 workers for cabling and infrastructure routes.",
-            "Worked on cabling routes for speakers, cameras, Wi-Fi, nurse call systems, and displays.",
-            "Worked with Honeywell NVR and fixed-camera configuration."
-          ]
-        },
-        {
-          title: "Alfa Agencies",
-          bullets: [
-            "Installed and maintained CCTV systems.",
-            "Performed Ethernet cable termination and structured cabling.",
-            "Supported PCs and network devices, and carried out hardware/network maintenance."
-          ]
-        }
+      position: "Technical Support Engineer",
+      company: "Codepro Systems Pvt Ltd.",
+      location: "Kozhikode, India",
+      duration: "October 2024 – July 2025",
+      bullets: [
+        "Supported network infrastructure deployments across healthcare, hospitality, and education environments serving 2,000+ users and devices.",
+        "Installed network equipment, racks, structured cabling, Ethernet terminations, PCs, and operating systems.",
+        "Installed Cisco switches, routers, and wireless access points, working alongside network engineers on configuration.",
+        "Coordinated a team of 10 workers during a hospital infrastructure deployment across six floors and two basement levels.",
+        "Worked on networking, CCTV, Wi-Fi, speakers, nurse-call systems, and display infrastructure.",
+        "Installed and configured Honeywell IP cameras and NVR systems, including IP addressing, recording schedules, and remote access.",
+        "Performed site surveys and troubleshooting."
+      ]
+    },
+    {
+      position: "Technical Support Consultant",
+      company: "Tachyon Web Technologies LLP",
+      location: "Kozhikode, India",
+      duration: "March 2023 – October 2024",
+      bullets: [
+        "Resolved 85% of technical issues at first contact.",
+        "Supported clients across the UK, UAE, and India.",
+        "Troubleshot software, operating system, and installation issues across Windows, macOS, and Linux.",
+        "Provided remote technical support and explained solutions to non-technical users."
       ]
     }
   ];
 
   return (
     <Container data-testid="experience">
-      {experiences.map(({ section, roles }) => (
-        <div key={section}>
-          <SectionHeader>{section}</SectionHeader>
-          {roles.map(({ title, bullets }) => (
-            <RoleItem key={title}>
-              <RoleTitle>{title}</RoleTitle>
-              <BulletList>
-                {bullets.map((b, idx) => (
-                  <Bullet key={idx}>{b}</Bullet>
-                ))}
-              </BulletList>
-            </RoleItem>
-          ))}
-        </div>
+      {experiences.map(({ position, company, location, duration, bullets }) => (
+        <RoleItem key={`${company}-${duration}`}>
+          <RoleHeader>
+            <RoleTitle>{position} — {company}</RoleTitle>
+            <RoleMeta>{location} | {duration}</RoleMeta>
+          </RoleHeader>
+          <BulletList>
+            {bullets.map((b, idx) => (
+              <Bullet key={idx}>{b}</Bullet>
+            ))}
+          </BulletList>
+        </RoleItem>
       ))}
     </Container>
   );
