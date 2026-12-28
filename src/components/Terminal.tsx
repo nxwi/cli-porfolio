@@ -231,17 +231,17 @@ const Terminal: React.FC<TerminalProps> = ({ setThemeName, activeThemeName: _act
         break;
       case 'resume':
         if (args.length === 0) {
-          window.open('https://resume.naswih.com', '_blank', 'noopener,noreferrer');
+          window.open('https://naswih.com/resume', '_blank', 'noopener,noreferrer');
           outputElement = (
             <EchoOutput>
               Opening resume:{' '}
               <a
-                href="https://resume.naswih.com"
+                href="https://naswih.com/resume"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{ color: 'inherit', textDecoration: 'underline' }}
               >
-                https://resume.naswih.com
+                https://naswih.com/resume
               </a>
             </EchoOutput>
           );

@@ -74,8 +74,8 @@ const Contact: React.FC = () => {
     },
     {
       label: "Resume",
-      value: "resume.naswih.com",
-      link: "https://resume.naswih.com"
+      value: "naswih.com/resume",
+      link: "https://naswih.com/resume"
     }
   ];
 
