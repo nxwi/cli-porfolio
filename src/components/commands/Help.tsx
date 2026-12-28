@@ -13,6 +13,11 @@ const CmdItem = styled.div`
 const CmdName = styled.span`
   color: ${({ theme }) => theme.colors.primary};
   font-weight: bold;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
 `;
 
 const CmdDesc = styled.span`
@@ -66,12 +71,16 @@ export const commandsList = [
   { cmd: "whoami", desc: "about current user", tab: 4 }
 ];
 
-const Help: React.FC = () => {
+interface HelpProps {
+  onCommandClick?: (cmd: string) => void;
+}
+
+const Help: React.FC<HelpProps> = ({ onCommandClick }) => {
   return (
     <Container data-testid="help">
       {commandsList.map(({ cmd, desc, tab }) => (
         <CmdItem key={cmd}>
-          <CmdName>{cmd}</CmdName>
+          <CmdName onClick={() => onCommandClick?.(cmd)}>{cmd}</CmdName>
           {padSpaces(tab)}
           <CmdDesc>- {desc}</CmdDesc>
         </CmdItem>

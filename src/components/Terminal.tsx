@@ -156,7 +156,7 @@ const Terminal: React.FC<TerminalProps> = ({ setThemeName, activeThemeName: _act
 
     switch (mainCommand) {
       case 'help':
-        outputElement = <Help />;
+        outputElement = <Help onCommandClick={handleCommandRun} />;
         break;
       case 'clear':
         setExecutions([]);
