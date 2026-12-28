@@ -275,14 +275,94 @@ const Terminal: React.FC<TerminalProps> = ({ setThemeName, activeThemeName: _act
         );
         break;
       }
+      case 'rm': {
+        const lowerArgs = args.map(a => a.toLowerCase());
+        const hasRootTarget = lowerArgs.some(a => a === '/' || a === '/*' || a === '~' || a === '~/*');
+        if (hasRootTarget) {
+          outputElement = (
+            <ErrorOutput>
+              rm: permission denied (and you don&apos;t even have sudo).
+            </ErrorOutput>
+          );
+        } else {
+          outputElement = <ErrorOutput>rm: read-only filesystem</ErrorOutput>;
+        }
+        break;
+      }
+      case 'cat': {
+        const target = args[0]?.toLowerCase();
+        switch (target) {
+          case 'about.txt':
+            outputElement = <About />;
+            break;
+          case 'experience.log':
+            outputElement = <Experience />;
+            break;
+          case 'skills.conf':
+            outputElement = <Skills />;
+            break;
+          case 'education.txt':
+            outputElement = <Education />;
+            break;
+          case 'learning.md':
+            outputElement = <Learning />;
+            break;
+          case 'awards.txt':
+            outputElement = <Awards />;
+            break;
+          case 'contact.vcf':
+            outputElement = <Contact />;
+            break;
+          case 'socials.json':
+            outputElement = <Socials args={[]} />;
+            break;
+          case '.az-104-notes':
+            outputElement = (
+              <EchoOutput>
+                # AZ-104 Study Notes — Entra ID, RBAC, VNets, Storage, Monitor &amp; Backup (in progress)
+              </EchoOutput>
+            );
+            break;
+          case '.bashrc':
+            outputElement = (
+              <EchoOutput>
+                alias ll=&quot;ls -la&quot; | export PS1=&quot;visitor@naswih.com:~$ &quot;
+              </EchoOutput>
+            );
+            break;
+          case 'projects':
+          case 'projects/':
+            outputElement = <ErrorOutput>cat: projects/: Is a directory (try &quot;projects&quot;)</ErrorOutput>;
+            break;
+          case '.ssh':
+          case '.ssh/':
+            outputElement = <ErrorOutput>cat: .ssh/: Permission denied</ErrorOutput>;
+            break;
+          default:
+            outputElement = target ? (
+              <ErrorOutput>cat: {args[0]}: No such file or directory</ErrorOutput>
+            ) : (
+              <ErrorOutput>Usage: cat &lt;filename&gt;</ErrorOutput>
+            );
+            break;
+        }
+        break;
+      }
       case 'sudo': {
-        const normalized = args.join(' ').toLowerCase();
-        if (
-          normalized.startsWith('rm -rf /') ||
-          normalized.startsWith('rm -rf /*') ||
-          normalized.startsWith('rm -fr /') ||
-          normalized.startsWith('rm -fr /*')
-        ) {
+        const lowerArgs = args.map(a => a.toLowerCase());
+        const isRm = lowerArgs[0] === 'rm';
+        const flags = lowerArgs.filter(a => a.startsWith('-'));
+        const flagChars = flags
+          .filter(f => !f.startsWith('--'))
+          .map(f => f.slice(1))
+          .join('');
+        const hasRecursive = flagChars.includes('r') || flags.includes('--recursive');
+        const hasForce = flagChars.includes('f') || flags.includes('--force');
+        const hasDangerousTarget = lowerArgs.some(
+          a => a === '/' || a === '/*' || a === '~' || a === '~/*'
+        );
+
+        if (isRm && hasRecursive && hasForce && hasDangerousTarget) {
           outputElement = (
             <EchoOutput>
               <div>[sudo] password for visitor: ********</div>
