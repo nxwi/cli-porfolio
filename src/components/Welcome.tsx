@@ -92,7 +92,8 @@ const Welcome: React.FC<WelcomeProps> = ({ onHelpClick }) => {
       <FlexContainer>
         <LeftSide>
           <PreText>
-{["   _   _                    _ _     ",
+{["",
+  "   _   _                    _ _     ",
   "  | \\ | | __ _ _____      _(_) |__  ",
   "  |  \\| |/ _` / __\\ \\ /\\ / / | '_ \\ ",
   "  | |\\  | (_| \\__ \\\\ V  V /| | | | |",
