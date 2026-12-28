@@ -207,6 +207,69 @@ const Terminal: React.FC<TerminalProps> = ({ setThemeName, activeThemeName: _act
       case 'pwd':
         outputElement = args.length > 0 ? <ErrorOutput>Usage: pwd</ErrorOutput> : <EchoOutput>/home/naswih</EchoOutput>;
         break;
+      case 'ls': {
+        const showAll = args.some(a => a === '-a' || a === '-la' || a === '-al');
+        const entries = [
+          'about.txt',
+          'experience.log',
+          'skills.conf',
+          'projects/',
+          'education.txt',
+          'learning.md',
+          'awards.txt',
+          'contact.vcf',
+          'socials.json'
+        ];
+        const hidden = ['.bashrc', '.ssh/', '.az-104-notes'];
+        const list = showAll ? [...hidden, ...entries] : entries;
+        outputElement = (
+          <EchoOutput>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem 1.5rem' }}>
+              {list.map(item => (
+                <span key={item}>{item}</span>
+              ))}
+            </div>
+          </EchoOutput>
+        );
+        break;
+      }
+      case 'sudo': {
+        const normalized = args.join(' ').toLowerCase();
+        if (
+          normalized.startsWith('rm -rf /') ||
+          normalized.startsWith('rm -rf /*') ||
+          normalized.startsWith('rm -fr /') ||
+          normalized.startsWith('rm -fr /*')
+        ) {
+          outputElement = (
+            <EchoOutput>
+              <div>[sudo] password for visitor: ********</div>
+              <div style={{ color: '#FF9D00', marginTop: '0.25rem' }}>
+                rm: removing &apos;/etc/aruba/wifi.conf&apos;...
+              </div>
+              <div style={{ color: '#FF9D00' }}>
+                rm: removing &apos;/etc/fortinet/firewall.rules&apos;...
+              </div>
+              <div style={{ color: '#FF9D00' }}>
+                rm: removing &apos;/home/naswih/pos-systems&apos;...
+              </div>
+              <div style={{ color: '#ff5555', fontWeight: 'bold', marginTop: '0.25rem' }}>
+                ALERT: Store POS &amp; Wi-Fi offline! Head office is calling!
+              </div>
+              <div style={{ marginTop: '0.5rem' }}>
+                ...just kidding. Nice try! You&apos;re in read-only visitor mode. Nothing was harmed (except maybe my heart rate).
+              </div>
+            </EchoOutput>
+          );
+        } else {
+          outputElement = (
+            <ErrorOutput>
+              visitor is not in the sudoers file. This incident will be reported.
+            </ErrorOutput>
+          );
+        }
+        break;
+      }
       case 'echo':
         outputElement = <EchoOutput>{args.join(' ')}</EchoOutput>;
         break;

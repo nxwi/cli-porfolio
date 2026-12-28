@@ -54,6 +54,7 @@ export const commandsList = [
   { cmd: "help", desc: "check available commands", tab: 5 },
   { cmd: "history", desc: "view command history", tab: 3 },
   { cmd: "learning", desc: "current learning journey", tab: 2 },
+  { cmd: "ls", desc: "list directory contents", tab: 5 },
   { cmd: "projects", desc: "infrastructure & web projects", tab: 2 },
   { cmd: "pwd", desc: "print current working directory", tab: 5 },
   { cmd: "shortcuts", desc: "show keyboard shortcuts", tab: 2 },
