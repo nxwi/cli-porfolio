@@ -144,13 +144,8 @@ Error generating stack: `+i.message+`
   &:hover {
     text-decoration: underline;
   }
-`,df=({onHelpClick:o})=>g.jsx(Sh,{"data-testid":"welcome",children:g.jsxs(kh,{children:[g.jsxs(xh,{children:[g.jsx(Eh,{children:`
-   _   _                 _ _     
-  | \\ | | __ _ _____      _(_) |__  
-  |  \\| |/ _\` / __\\ \\ /\\ / / | '_ \\ 
-  | |\\  | (_| \\__ \\\\ V  V /| | | | |
-  |_| \\_|\\__,_|___/ \\_/\\_/ |_|_| |_|
-`}),g.jsx("div",{children:"Hey, I'm Naswih. I build networks, troubleshoot problems, and occasionally break things just to understand how they work."}),g.jsx(jh,{children:"----"}),g.jsxs("div",{children:["This is my main portfolio site:"," ",g.jsx(Nh,{href:"https://naswih.com",target:"_blank",rel:"noopener noreferrer",children:"naswih.com"})]}),g.jsxs("div",{children:["For a list of available commands, type"," ",g.jsx(Ph,{onClick:o,children:"help"})]})]}),g.jsx(Ch,{children:g.jsx(_h,{children:`
+`,df=({onHelpClick:o})=>g.jsx(Sh,{"data-testid":"welcome",children:g.jsxs(kh,{children:[g.jsxs(xh,{children:[g.jsx(Eh,{children:["","   _   _                    _ _     ","  | \\ | | __ _ _____      _(_) |__  ","  |  \\| |/ _` / __\\ \\ /\\ / / | '_ \\ ","  | |\\  | (_| \\__ \\\\ V  V /| | | | |","  |_| \\_|\\__,_|___/ \\_/\\_/ |_|_| |_|"].join(`
+`)}),g.jsx("div",{children:"Hey, I'm Naswih. I build networks, troubleshoot problems, and occasionally break things just to understand how they work."}),g.jsx("div",{children:"Welcome to my interactive portfolio."}),g.jsx(jh,{children:"----"}),g.jsxs("div",{children:["This is my main portfolio site:"," ",g.jsx(Nh,{href:"https://naswih.com",target:"_blank",rel:"noopener noreferrer",children:"naswih.com"})]}),g.jsxs("div",{children:["For a list of available commands, type"," ",g.jsx(Ph,{onClick:o,children:"help"})]})]}),g.jsx(Ch,{children:g.jsx(_h,{children:`
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣿⠟⠻⣦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⣿⠀⠀⠈⠻⣦⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣴⣶⣦⡀⠀⠀⠀

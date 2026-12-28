@@ -103,6 +103,7 @@ const Welcome: React.FC<WelcomeProps> = ({ onHelpClick }) => {
           <div>
             Hey, I&apos;m Naswih. I build networks, troubleshoot problems, and occasionally break things just to understand how they work.
           </div>
+          <div>Welcome to my interactive portfolio.</div>
           <Separator>----</Separator>
           <div>
             This is my main portfolio site:{" "}
