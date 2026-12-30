@@ -60,15 +60,17 @@ Live site: [cli.naswih.com](https://cli.naswih.com)
 
 ---
 
-## Visitor Commands
+## Visitor History
 
-Typed commands are sent to `worker/index.js`, which logs the command and country. Email addresses and phone numbers are masked. Read them in the Cloudflare dashboard under **Workers & Pages → cli-porfolio → Observability**.
+`worker/index.js` stores each visit and command (time, IP address, approximate location, network, browser, screen size and referrer) in a SQLite Durable Object. Email addresses and phone numbers typed as commands are masked.
+
+To read it, add a secret named `HISTORY_KEY` in the Cloudflare dashboard (**Workers & Pages → cli-porfolio → Settings → Variables and Secrets**), then open `/history` and use it as the password. Visitors can run `privacy` to see what is recorded.
 
 ---
 
 ## Project Structure
 
-- `worker/index.js` — Logs typed commands
+- `worker/index.js` — Stores visitor history
 - `src/components/Terminal.tsx` — Command handling and quick buttons
 - `src/components/commands/` — One component per command
 - `src/components/CatArt.tsx` — The welcome art

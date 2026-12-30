@@ -74,11 +74,6 @@ const InteractiveHelp = styled.span`
   }
 `;
 
-const Notice = styled.div`
-  color: ${({ theme }) => theme.colors.text[300]};
-  font-size: 0.8rem;
-`;
-
 interface WelcomeProps {
   onHelpClick: () => void;
 }
@@ -113,8 +108,6 @@ const Welcome: React.FC<WelcomeProps> = ({ onHelpClick }) => {
             For a list of available commands, type{" "}
             <InteractiveHelp onClick={onHelpClick}>help</InteractiveHelp>
           </div>
-
-          <Notice>Commands you type are logged, without your name or IP address.</Notice>
         </LeftSide>
         <RightSide>
           <CatArt />

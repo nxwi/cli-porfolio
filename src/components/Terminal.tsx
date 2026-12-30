@@ -17,6 +17,7 @@ import Certifications from './commands/Certifications';
 import Leadership from './commands/Leadership';
 import Help, { commandsList } from './commands/Help';
 import { themes } from '../styles/theme';
+import { log } from '../log';
 
 const TerminalWrapper = styled.div`
   padding: 1.25rem;
@@ -154,7 +155,10 @@ const Terminal: React.FC<TerminalProps> = ({ setThemeName, activeThemeName: _act
     focusInput();
   }, []);
 
+  useEffect(() => log('visit'), []);
+
   const handleHelpClick = () => {
+    log('tap', 'help');
     handleCommandRun('help');
   };
 
@@ -248,6 +252,14 @@ const Terminal: React.FC<TerminalProps> = ({ setThemeName, activeThemeName: _act
         break;
       case 'pwd':
         outputElement = args.length > 0 ? <ErrorOutput>Usage: pwd</ErrorOutput> : <EchoOutput>/home/naswih</EchoOutput>;
+        break;
+      case 'privacy':
+        outputElement = (
+          <EchoOutput>
+            This site records visits (IP address, approximate location, browser and screen size) and the
+            commands used. To have yours deleted, email hi@naswih.com.
+          </EchoOutput>
+        );
         break;
       case 'email':
         if (args.length === 0) {
@@ -487,8 +499,7 @@ const Terminal: React.FC<TerminalProps> = ({ setThemeName, activeThemeName: _act
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
       e.preventDefault();
-      // Typed commands are logged, as the welcome screen says (see worker/index.js)
-      if (inputVal.trim()) navigator.sendBeacon?.('/log', inputVal.trim().slice(0, 200));
+      if (inputVal.trim()) log('typed', inputVal.trim());
       handleCommandRun(inputVal);
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
@@ -593,7 +604,7 @@ const Terminal: React.FC<TerminalProps> = ({ setThemeName, activeThemeName: _act
       {/* stopPropagation keeps a tap from opening the phone keyboard */}
       <QuickCommands aria-label="Quick commands" onClick={e => e.stopPropagation()}>
         {quickCommands.map(cmd => (
-          <QuickButton key={cmd} type="button" onClick={() => handleCommandRun(cmd)}>
+          <QuickButton key={cmd} type="button" onClick={() => { log('tap', cmd); handleCommandRun(cmd); }}>
             {cmd}
           </QuickButton>
         ))}
