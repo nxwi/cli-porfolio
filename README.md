@@ -65,7 +65,7 @@ Live site: [cli.naswih.com](https://cli.naswih.com)
 
 `worker/index.js` stores each visit and command (time, IP address, approximate location, network, browser, screen size and referrer) in a SQLite Durable Object. Email addresses and phone numbers typed as commands are masked.
 
-The `scan` results are stored only when a visitor taps **Share my scan with the presenter**. `/history` groups events by visitor, with search, JSON export and delete buttons.
+The `scan` results are stored only when a visitor taps **Share my scan with the site owner**. `/history` groups events by visitor, with search, JSON export and delete buttons.
 
 To read it, add a secret named `HISTORY_KEY` in the Cloudflare dashboard (**Workers & Pages → cli-porfolio → Settings → Variables and Secrets**), then open `/history` and use it as the password. Visitors can run `privacy` to see what is recorded.
 

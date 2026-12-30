@@ -124,7 +124,7 @@ const collect = async (): Promise<Group[]> => {
 
 const Scan: React.FC = () => {
   const [groups, setGroups] = useState<Group[]>();
-  const [status, setStatus] = useState('Share my scan with the presenter');
+  const [status, setStatus] = useState('Share my scan with the site owner');
 
   useEffect(() => {
     collect().then(setGroups);
@@ -152,7 +152,7 @@ const Scan: React.FC = () => {
           e.stopPropagation();
           setStatus('Sharing...');
           shareScan(Object.fromEntries(groups.flatMap(([, rows]) => rows))).then(
-            () => setStatus('Shared with the presenter'),
+            () => setStatus('Shared with the site owner'),
             () => setStatus('Could not share. Tap to retry')
           );
         }}
