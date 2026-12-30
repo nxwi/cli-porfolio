@@ -2,6 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "cli-porfolio",
   "main": "worker/index.js",
+  "keep_vars": true,
   "durable_objects": { "bindings": [{ "name": "HISTORY", "class_name": "History" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["History"] }],
   "compatibility_date": "2026-12-28",
