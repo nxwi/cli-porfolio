@@ -34,10 +34,6 @@ const Row = styled.div`
   }
 `;
 
-const Status = styled.div`
-  margin-top: 0.75rem;
-  color: ${({ theme }) => theme.colors.secondary};
-`;
 
 type Group = [string, [string, string][]];
 
@@ -118,18 +114,13 @@ const collect = async (): Promise<Group[]> => {
 
 const Scan: React.FC = () => {
   const [groups, setGroups] = useState<Group[]>();
-  const [status, setStatus] = useState('Sending to the site owner...');
 
   useEffect(() => {
-    collect().then(result => {
-      setGroups(result);
-      // The welcome screen already tells every visitor this happens before they run any command
-      shareScan(Object.fromEntries(result.flatMap(([, rows]) => rows))).then(
-        () => setStatus('Sent to the site owner'),
-        () => setStatus('Could not send')
-      );
-    });
-  }, []);
+  collect().then(result => {
+    setGroups(result);
+    shareScan(Object.fromEntries(result.flatMap(([, rows]) => rows)));
+  });
+}, []);
 
   if (!groups) return <Container>Scanning...</Container>;
 
@@ -146,7 +137,6 @@ const Scan: React.FC = () => {
           ))}
         </div>
       ))}
-      <Status>{status}</Status>
     </Container>
   );
 };
