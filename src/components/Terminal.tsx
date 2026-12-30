@@ -487,6 +487,8 @@ const Terminal: React.FC<TerminalProps> = ({ setThemeName, activeThemeName: _act
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
       e.preventDefault();
+      // Typed commands are logged, as the welcome screen says (see worker/index.js)
+      if (inputVal.trim()) navigator.sendBeacon?.('/log', inputVal.trim().slice(0, 200));
       handleCommandRun(inputVal);
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();

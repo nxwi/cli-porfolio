@@ -60,8 +60,15 @@ Live site: [cli.naswih.com](https://cli.naswih.com)
 
 ---
 
+## Visitor Commands
+
+Typed commands are sent to `worker/index.js`, which logs the command and country. Email addresses and phone numbers are masked. Read them in the Cloudflare dashboard under **Workers & Pages → cli-porfolio → Observability**.
+
+---
+
 ## Project Structure
 
+- `worker/index.js` — Logs typed commands
 - `src/components/Terminal.tsx` — Command handling and quick buttons
 - `src/components/commands/` — One component per command
 - `src/components/CatArt.tsx` — The welcome art

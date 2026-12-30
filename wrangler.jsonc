@@ -1,9 +1,14 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "cli-porfolio",
+  "main": "worker/index.js",
+  // Keep only the lines the Worker logs, not request details such as IP addresses
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } },
   "compatibility_date": "2026-12-28",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/log"],
     "not_found_handling": "single-page-application"
   }
 }
