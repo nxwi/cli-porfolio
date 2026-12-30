@@ -135,7 +135,6 @@ const Scan: React.FC = () => {
 
   return (
     <Container data-testid="scan">
-      <div>No pop-up asked you for any of this.</div>
       {groups.map(([title, rows]) => (
         <div key={title}>
           <Title>{title}</Title>
