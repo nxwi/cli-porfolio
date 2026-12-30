@@ -106,6 +106,20 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/history') return show(request, env, url);
+    // Tells the visitor their own network details for the scan command; saves nothing
+    if (url.pathname === '/me') {
+      const cf = request.cf ?? {};
+      return Response.json(
+        {
+          ip: request.headers.get('CF-Connecting-IP'),
+          city: cf.city,
+          region: cf.region,
+          country: cf.country,
+          network: cf.asOrganization,
+        },
+        { headers: { 'Cache-Control': 'no-store' } }
+      );
+    }
     if (url.pathname !== '/log') return env.ASSETS.fetch(request);
 
     if (request.method !== 'POST' || request.headers.get('Origin') !== url.origin) {

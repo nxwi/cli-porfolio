@@ -67,6 +67,7 @@ export const commandsList = [
   { cmd: "projects", desc: "infrastructure & web projects", tab: 2 },
   { cmd: "pwd", desc: "print current working directory", tab: 5 },
   { cmd: "resume", desc: "open or download resume", tab: 3 },
+  { cmd: "scan", desc: "what your browser gives away", tab: 4 },
   { cmd: "shortcuts", desc: "show keyboard shortcuts", tab: 2 },
   { cmd: "skills", desc: "categorized technical skills", tab: 4 },
   { cmd: "socials", desc: "open social profiles", tab: 3 },

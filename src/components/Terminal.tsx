@@ -13,6 +13,7 @@ import Shortcuts from './commands/Shortcuts';
 import Experience from './commands/Experience';
 import Learning from './commands/Learning';
 import Awards from './commands/Awards';
+import Scan from './commands/Scan';
 import Certifications from './commands/Certifications';
 import Leadership from './commands/Leadership';
 import Help, { commandsList } from './commands/Help';
@@ -105,7 +106,7 @@ const QuickButton = styled.button`
   }
 `;
 
-const quickCommands = ['about', 'experience', 'skills', 'projects', 'certs', 'resume', 'contact', 'help'];
+const quickCommands = ['scan', 'about', 'experience', 'skills', 'projects', 'certs', 'resume', 'contact', 'help'];
 
 const PromptPrefixComponent: React.FC = () => (
   <PromptPrefix>
@@ -252,6 +253,9 @@ const Terminal: React.FC<TerminalProps> = ({ setThemeName, activeThemeName: _act
         break;
       case 'pwd':
         outputElement = args.length > 0 ? <ErrorOutput>Usage: pwd</ErrorOutput> : <EchoOutput>/home/naswih</EchoOutput>;
+        break;
+      case 'scan':
+        outputElement = args.length > 0 ? <ErrorOutput>Usage: scan</ErrorOutput> : <Scan />;
         break;
       case 'privacy':
         outputElement = (

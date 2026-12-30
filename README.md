@@ -25,6 +25,7 @@ Live site: [cli.naswih.com](https://cli.naswih.com)
   - `contact` — Contact info and open opportunities
   - `socials` — LinkedIn, GitHub, and portfolio links
   - `themes` — Switch between 7 themes: `dark`, `light`, `blue-matrix`, `espresso`, `green-goblin`, `ubuntu`, `pink` (e.g. `themes set ubuntu`)
+  - `scan` — Shows visitors what their browser reveals without any prompt
   - `resume` — Download the résumé
   - `email` — Write to me
   - `ls`, `cat` — Browse the content like files
