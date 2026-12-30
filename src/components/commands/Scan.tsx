@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
+import { shareScan } from '../../log';
 
-// Everything here is readable without a permission prompt. It is only shown to
-// the visitor; this component does not save or send any of it.
+// Everything here is readable without a permission prompt. It is shown to the
+// visitor, and saved only if they tap the share button.
 
 const Container = styled.div`
   margin-top: 0.25rem;
@@ -30,6 +31,17 @@ const Row = styled.div`
     color: ${({ theme }) => theme.colors.text[200]};
     overflow-wrap: anywhere;
     min-width: 0;
+  }
+`;
+
+const ShareButton = styled.button`
+  && {
+    margin-top: 0.75rem;
+    border: 1px solid ${({ theme }) => theme.colors.secondary};
+    border-radius: 4px;
+    color: ${({ theme }) => theme.colors.secondary};
+    padding: 0.4rem 0.7rem;
+    cursor: pointer;
   }
 `;
 
@@ -112,6 +124,7 @@ const collect = async (): Promise<Group[]> => {
 
 const Scan: React.FC = () => {
   const [groups, setGroups] = useState<Group[]>();
+  const [status, setStatus] = useState('Share my scan with the site owner');
 
   useEffect(() => {
     collect().then(setGroups);
@@ -133,6 +146,19 @@ const Scan: React.FC = () => {
           ))}
         </div>
       ))}
+      <ShareButton
+        type="button"
+        onClick={e => {
+          e.stopPropagation();
+          setStatus('Sharing...');
+          shareScan(Object.fromEntries(groups.flatMap(([, rows]) => rows))).then(
+            () => setStatus('Shared with the site owner'),
+            () => setStatus('Could not share. Tap to retry')
+          );
+        }}
+      >
+        {status}
+      </ShareButton>
       <Title>What this site keeps</Title>
       <div>
         Your IP address, approximate location, browser, screen size and the commands you use. Run

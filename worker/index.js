@@ -1,9 +1,10 @@
 // Records visits and commands in a SQLite Durable Object (included in the free
 // plan). Read them at /history using the HISTORY_KEY secret as the password.
 import { DurableObject } from 'cloudflare:workers';
+import { historyPage } from './history-page.js';
 
 const columns = ['time', 'kind', 'command', 'session', 'ip', 'country', 'region', 'city',
-  'timezone', 'network', 'screen', 'language', 'referrer', 'browser'];
+  'timezone', 'network', 'screen', 'language', 'referrer', 'browser', 'scan'];
 
 export class History extends DurableObject {
   constructor(ctx, env) {
@@ -11,6 +12,9 @@ export class History extends DurableObject {
     ctx.storage.sql.exec(
       `CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY, ${columns.map(c => `${c} TEXT`).join(', ')})`
     );
+    // Tables made before shared scans existed need the extra column
+    const existing = ctx.storage.sql.exec('PRAGMA table_info(events)').toArray().map(c => c.name);
+    if (!existing.includes('scan')) ctx.storage.sql.exec("ALTER TABLE events ADD COLUMN scan TEXT DEFAULT ''");
   }
 
   add(event) {
@@ -20,10 +24,20 @@ export class History extends DurableObject {
     );
   }
 
-  page(number) {
+  latest() {
     return this.ctx.storage.sql
-      .exec(`SELECT ${columns.join(', ')} FROM events ORDER BY id DESC LIMIT 500 OFFSET ?`, (number - 1) * 500)
+      .exec(`SELECT ${columns.map(c => `COALESCE(${c}, '') AS ${c}`).join(', ')} FROM events ORDER BY id DESC LIMIT 5000`)
       .toArray();
+  }
+
+  remove(key) {
+    const [ip, ...rest] = key.split('|');
+    const screen = rest.pop();
+    this.ctx.storage.sql.exec('DELETE FROM events WHERE ip = ? AND browser = ? AND screen = ?', ip, rest.join('|'), screen);
+  }
+
+  clear() {
+    this.ctx.storage.sql.exec('DELETE FROM events');
   }
 }
 
@@ -31,14 +45,18 @@ const history = env => env.HISTORY.get(env.HISTORY.idFromName('main'));
 
 const clean = (value, max = 300) => (typeof value === 'string' ? value.slice(0, max) : '');
 
-const escape = value => String(value).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+// A scan the visitor chose to share: a flat list of short label and value pairs
+const sharedScan = scan =>
+  scan && typeof scan === 'object'
+    ? JSON.stringify(Object.fromEntries(Object.entries(scan).slice(0, 40).map(([k, v]) => [clean(k, 40), clean(v, 300)])))
+    : '';
 
 async function record(request, env) {
-  if (Number(request.headers.get('Content-Length')) > 2000) return new Response(null, { status: 413 });
+  if (Number(request.headers.get('Content-Length')) > 16000) return new Response(null, { status: 413 });
 
   let data;
   try {
-    data = JSON.parse((await request.text()).slice(0, 2000));
+    data = JSON.parse((await request.text()));
   } catch {
     return new Response(null, { status: 400 });
   }
@@ -46,7 +64,8 @@ async function record(request, env) {
   const cf = request.cf ?? {};
   await history(env).add({
     time: new Date().toISOString(),
-    kind: ['visit', 'typed', 'tap'].includes(data?.kind) ? data.kind : 'typed',
+    kind: ['visit', 'typed', 'tap', 'shared'].includes(data?.kind) ? data.kind : 'typed',
+    scan: data?.kind === 'shared' ? sharedScan(data.scan) : '',
     // Hide anything that looks like an email address or phone number
     command: clean(data?.command, 200)
       .replace(/\S+@\S+/g, '[email]')
@@ -84,20 +103,30 @@ async function show(request, env, url) {
     });
   }
 
-  const page = Math.max(1, parseInt(url.searchParams.get('page'), 10) || 1);
-  const rows = await history(env).page(page);
-  const html = `<!DOCTYPE html><meta charset="utf-8"><title>History</title>
-<style>body{font:13px monospace}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:4px 8px;text-align:left;vertical-align:top}</style>
-<p>Page ${page}, newest first. <a href="/history?page=${page + 1}">Older</a></p>
-<table><tr>${columns.map(c => `<th>${c}</th>`).join('')}</tr>
-${rows.map(row => `<tr>${columns.map(c => `<td>${escape(row[c])}</td>`).join('')}</tr>`).join('\n')}
-</table>`;
+  const headers = { 'Cache-Control': 'no-store' };
 
-  return new Response(html, {
+  if (request.method === 'POST') {
+    // The browser sends the password by itself, so refuse forms from other sites
+    if (request.headers.get('Origin') !== url.origin) return new Response(null, { status: 403 });
+    const form = await request.formData();
+    if (form.get('action') === 'delete') await history(env).remove(String(form.get('key')));
+    if (form.get('action') === 'clear' && form.get('confirm')) await history(env).clear();
+    return new Response(null, { status: 303, headers: { Location: '/history' } });
+  }
+
+  const events = await history(env).latest();
+  if (url.searchParams.get('format') === 'json') {
+    return Response.json(events, {
+      headers: { ...headers, 'Content-Disposition': 'attachment; filename="history.json"' },
+    });
+  }
+
+  return new Response(historyPage(events, url.searchParams.get('q') ?? ''), {
     headers: {
+      ...headers,
       'Content-Type': 'text/html; charset=utf-8',
-      'Cache-Control': 'no-store',
-      'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'",
+      'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'",
+      'Referrer-Policy': 'same-origin',
     },
   });
 }
