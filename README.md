@@ -63,18 +63,11 @@ Live site: [cli.naswih.com](https://cli.naswih.com)
 
 ## Visitor History
 
-`worker/index.js` stores each visit and command (time, IP address, approximate location, network, browser, screen size and referrer) in a SQLite Durable Object. Email addresses and phone numbers typed as commands are masked. The welcome screen discloses this up front.
+`worker/index.js` stores each visit and command (time, IP address, approximate location, network, browser, screen size and referrer) in a SQLite Durable Object. Email addresses and phone numbers typed as commands are masked.
 
-Running `scan` sends its full results (device, network and browser details) to the site owner automatically, with no further action from the visitor — the welcome screen says so before any command runs. `/history` groups events by visitor, with search, JSON export and delete buttons.
+The welcome screen discloses this up front. Running `scan` sends its full results to the site owner automatically, with no further action from the visitor. `/history` groups events by visitor, with search, JSON export and delete buttons.
 
-An event-only link (`?demo=<key>`) makes the page run `scan` itself the moment it loads, and the welcome screen names that too; without the exact link, a visitor still has to run `scan` themselves. The key is checked entirely on the Worker (`EVENT_DEMO_KEY`) — it is never sent to, or stored in, the browser, so it cannot be read from the page, the published bundle, or this public repo.
-
-To set it up, add two secrets in the Cloudflare dashboard (**Workers & Pages → cli-porfolio → Settings → Variables and Secrets**):
-
-- `HISTORY_KEY` — the password `/history` asks for
-- `EVENT_DEMO_KEY` — the value that must follow `?demo=` for the auto-run link to work
-
-Share the resulting link (`https://cli.naswih.com/?demo=<the key you chose>`) only with the people it is for.
+To read it, add a secret named `HISTORY_KEY` in the Cloudflare dashboard (**Workers & Pages → cli-porfolio → Settings → Variables and Secrets**), then open `/history` and use it as the password. Visitors can run `privacy` to see what is recorded.
 
 ---
 

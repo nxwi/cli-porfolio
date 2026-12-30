@@ -19,7 +19,6 @@ import Leadership from './commands/Leadership';
 import Help, { commandsList } from './commands/Help';
 import { themes } from '../styles/theme';
 import { log } from '../log';
-import { isEventDemo } from '../event';
 
 const TerminalWrapper = styled.div`
   padding: 1.25rem;
@@ -157,12 +156,7 @@ const Terminal: React.FC<TerminalProps> = ({ setThemeName, activeThemeName: _act
     focusInput();
   }, []);
 
-  useEffect(() => {
-    log('visit');
-    // Only when opened through the event demo link (see src/event.ts)
-    if (isEventDemo()) handleCommandRun('scan');
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  useEffect(() => log('visit'), []);
 
   const handleHelpClick = () => {
     log('tap', 'help');
