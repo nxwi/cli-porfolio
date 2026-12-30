@@ -42,6 +42,10 @@ const About: React.FC = () => {
         I enjoy troubleshooting complex problems, understanding how systems work, and building
         practical solutions.
       </p>
+      <p>
+        <BoldSpan>Languages:</BoldSpan> English (full professional), Malayalam (native), Arabic
+        (elementary).
+      </p>
     </Container>
   );
 };

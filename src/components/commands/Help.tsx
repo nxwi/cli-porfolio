@@ -50,6 +50,7 @@ function padSpaces(tabCount: number) {
 export const commandsList = [
   { cmd: "about", desc: "about Naswih Abdurahiman", tab: 4 },
   { cmd: "awards", desc: "awards and achievements", tab: 3 },
+  { cmd: "certs", desc: "certifications", tab: 4 },
   { cmd: "clear", desc: "clear the terminal", tab: 4 },
   { cmd: "contact", desc: "contact info and availability", tab: 3 },
   { cmd: "echo", desc: "print out anything", tab: 5 },
@@ -59,6 +60,7 @@ export const commandsList = [
   { cmd: "gui", desc: "open main portfolio (naswih.com)", tab: 5 },
   { cmd: "help", desc: "show available commands", tab: 5 },
   { cmd: "history", desc: "view command history", tab: 3 },
+  { cmd: "leadership", desc: "leadership & community roles", tab: 1 },
   { cmd: "learning", desc: "ongoing learning and labs", tab: 2 },
   { cmd: "ls", desc: "list directory contents", tab: 5 },
   { cmd: "projects", desc: "infrastructure & web projects", tab: 2 },

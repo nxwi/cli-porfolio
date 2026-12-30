@@ -2,7 +2,7 @@
 
 An interactive terminal-inspired portfolio for **Naswih Abdurahiman**, an IT Support & Network Engineer based in Oman. Built with React, TypeScript, Vite, and styled-components, designed to work like a command-line interface right in the browser.
 
-Live site: [naswih.com](https://naswih.com)
+Live site: [cli.naswih.com](https://cli.naswih.com)
 
 ---
 
@@ -17,6 +17,8 @@ Live site: [naswih.com](https://naswih.com)
   - `education` — Academic background and labs
   - `learning` — Active learning areas (AZ-104, Linux, DevOps)
   - `awards` — Meta Spark AR Effects awards
+  - `certs` — Certifications
+  - `leadership` — Leadership and community roles
   - `contact` — Contact info and open opportunities
   - `socials` — LinkedIn, GitHub, and portfolio links
   - `themes` — Switch between 7 terminal color themes

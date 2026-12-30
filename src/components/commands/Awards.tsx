@@ -37,8 +37,8 @@ const Awards: React.FC = () => {
     <Container data-testid="awards">
       <Header>2× Meta Spark AR Effects Awards Winner</Header>
       <List>
-        <Item>Meta Spark Playtime AR Effects Winner</Item>
-        <Item>Meta Spark Worlds AR Effects Winner</Item>
+        <Item>Meta Spark Playtime AR Effects Winner (May 2022)</Item>
+        <Item>Meta Spark Worlds AR Effects Winner (July 2022)</Item>
       </List>
     </Container>
   );

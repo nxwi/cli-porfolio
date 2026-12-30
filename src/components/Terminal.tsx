@@ -13,6 +13,8 @@ import Shortcuts from './commands/Shortcuts';
 import Experience from './commands/Experience';
 import Learning from './commands/Learning';
 import Awards from './commands/Awards';
+import Certifications from './commands/Certifications';
+import Leadership from './commands/Leadership';
 import Help, { commandsList } from './commands/Help';
 import { themes } from '../styles/theme';
 
@@ -78,6 +80,31 @@ const ErrorOutput = styled.div`
   margin-bottom: 0.75rem;
   color: ${({ theme }) => theme.colors.secondary};
 `;
+
+const QuickCommands = styled.nav`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+`;
+
+const QuickButton = styled.button`
+  && {
+    border: 1px solid ${({ theme }) => theme.colors.primary};
+    border-radius: 4px;
+    color: ${({ theme }) => theme.colors.primary};
+    padding: 0.4rem 0.7rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+
+  &&:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.colors.secondary};
+    outline-offset: 2px;
+  }
+`;
+
+const quickCommands = ['about', 'experience', 'skills', 'projects', 'certs', 'resume', 'contact', 'help'];
 
 const PromptPrefixComponent: React.FC = () => (
   <PromptPrefix>
@@ -176,6 +203,12 @@ const Terminal: React.FC<TerminalProps> = ({ setThemeName, activeThemeName: _act
       case 'learning':
         outputElement = args.length > 0 ? <ErrorOutput>Usage: learning</ErrorOutput> : <Learning />;
         break;
+      case 'certs':
+        outputElement = args.length > 0 ? <ErrorOutput>Usage: certs</ErrorOutput> : <Certifications />;
+        break;
+      case 'leadership':
+        outputElement = args.length > 0 ? <ErrorOutput>Usage: leadership</ErrorOutput> : <Leadership />;
+        break;
       case 'awards':
         outputElement = args.length > 0 ? <ErrorOutput>Usage: awards</ErrorOutput> : <Awards />;
         break;
@@ -192,7 +225,7 @@ const Terminal: React.FC<TerminalProps> = ({ setThemeName, activeThemeName: _act
         outputElement = <Socials args={args} />;
         break;
       case 'themes':
-        outputElement = <Themes args={args} setThemeName={setThemeName} />;
+        outputElement = <Themes args={args.map(a => a.toLowerCase())} setThemeName={setThemeName} />;
         break;
       case 'time':
         outputElement = args.length > 0 ? <ErrorOutput>Usage: time</ErrorOutput> : <Time />;
@@ -261,6 +294,8 @@ const Terminal: React.FC<TerminalProps> = ({ setThemeName, activeThemeName: _act
           'education.txt',
           'learning.md',
           'awards.txt',
+          'certs.txt',
+          'leadership.txt',
           'contact.vcf',
           'socials.json'
         ];
@@ -311,6 +346,12 @@ const Terminal: React.FC<TerminalProps> = ({ setThemeName, activeThemeName: _act
             break;
           case 'awards.txt':
             outputElement = <Awards />;
+            break;
+          case 'certs.txt':
+            outputElement = <Certifications />;
+            break;
+          case 'leadership.txt':
+            outputElement = <Leadership />;
             break;
           case 'contact.vcf':
             outputElement = <Contact />;
@@ -473,7 +514,7 @@ const Terminal: React.FC<TerminalProps> = ({ setThemeName, activeThemeName: _act
       const availableNames = commandsList.map(c => c.cmd);
 
       // Autocomplete for themes set
-      if (inputVal.startsWith('themes set ')) {
+      if (inputVal.toLowerCase().startsWith('themes set ')) {
         const arg = inputVal.substring(11).trim().toLowerCase();
         const matchingThemes = Object.keys(themes).filter(t => t.startsWith(arg));
         if (matchingThemes.length === 1) {
@@ -516,7 +557,7 @@ const Terminal: React.FC<TerminalProps> = ({ setThemeName, activeThemeName: _act
 
   return (
     <TerminalWrapper onClick={focusInput}>
-      <ExecutionsContainer>
+      <ExecutionsContainer role="log" aria-live="polite">
         {executions.map(exec => (
           <div key={exec.id}>
             {exec.command !== undefined && exec.id !== 'welcome' && (
@@ -539,11 +580,22 @@ const Terminal: React.FC<TerminalProps> = ({ setThemeName, activeThemeName: _act
             value={inputVal}
             onChange={e => setInputVal(e.target.value)}
             onKeyDown={handleKeyDown}
+            aria-label="Type a command"
             autoComplete="off"
+            autoCapitalize="none"
+            autoCorrect="off"
             spellCheck="false"
           />
         </InputForm>
       </PromptLine>
+      {/* stopPropagation keeps a tap from opening the phone keyboard */}
+      <QuickCommands aria-label="Quick commands" onClick={e => e.stopPropagation()}>
+        {quickCommands.map(cmd => (
+          <QuickButton key={cmd} type="button" onClick={() => handleCommandRun(cmd)}>
+            {cmd}
+          </QuickButton>
+        ))}
+      </QuickCommands>
       <div ref={bottomRef} style={{ height: '1px' }} />
     </TerminalWrapper>
   );
