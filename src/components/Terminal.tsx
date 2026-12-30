@@ -242,7 +242,7 @@ const Terminal: React.FC<TerminalProps> = ({ setThemeName, activeThemeName: _act
             <ErrorOutput>Usage: whoami</ErrorOutput>
           ) : (
             <EchoOutput>
-              visitor — exploring Naswih Abdurahiman (IT Support &amp; Infrastructure Engineer, Barka, Oman)
+              visitor — exploring Naswih Abdurahiman (IT Support Engineer, Barka, Oman)
             </EchoOutput>
           );
         break;
@@ -266,12 +266,12 @@ const Terminal: React.FC<TerminalProps> = ({ setThemeName, activeThemeName: _act
         break;
       case 'resume':
         if (args.length === 0) {
-          window.open('https://docs.google.com/document/d/1VzuMSxsDxiYRBxHFXKxJvgJrHWAYMdF86edz10goLEc/export?format=pdf', '_blank', 'noopener,noreferrer');
+          window.open('https://naswih.com/Resume%20-%20Naswih%20Abdurahiman.pdf', '_blank', 'noopener,noreferrer');
           outputElement = (
             <EchoOutput>
               Opening resume:{' '}
               <a
-                href="https://docs.google.com/document/d/1VzuMSxsDxiYRBxHFXKxJvgJrHWAYMdF86edz10goLEc/export?format=pdf"
+                href="https://naswih.com/Resume%20-%20Naswih%20Abdurahiman.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{ color: 'inherit', textDecoration: 'underline' }}

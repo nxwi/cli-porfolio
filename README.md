@@ -1,6 +1,6 @@
 # Naswih Abdurahiman — CLI Portfolio
 
-An interactive terminal-inspired portfolio for **Naswih Abdurahiman**, an IT Support & Network Engineer based in Oman. Built with React, TypeScript, Vite, and styled-components, designed to work like a command-line interface right in the browser.
+An interactive terminal-inspired portfolio for **Naswih Abdurahiman**, an IT Support Engineer based in Oman. Built with React, TypeScript, Vite, and styled-components, designed to work like a command-line interface right in the browser.
 
 Live site: [cli.naswih.com](https://cli.naswih.com)
 

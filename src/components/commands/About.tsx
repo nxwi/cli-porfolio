@@ -23,7 +23,7 @@ const About: React.FC = () => {
     <Container data-testid="about">
       <p>
         Hi, I&apos;m <BoldSpan>Naswih Abdurahiman</BoldSpan>, an{' '}
-        <BoldSpan>IT Support &amp; Infrastructure Engineer</BoldSpan> based in Oman.
+        <BoldSpan>IT Support Engineer</BoldSpan> based in Oman.
       </p>
       <p>
         I have <BoldSpan>3+ years of experience</BoldSpan> in IT infrastructure, network deployment,

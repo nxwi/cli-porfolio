@@ -56,7 +56,7 @@ const Experience: React.FC = () => {
       duration: "March 2026 – Present",
       bullets: [
         "Manage daily IT operations, supporting POS terminals, computers, printers, weighing scales, price checkers, CCTV, and network infrastructure.",
-        "Configure and maintain Aruba access points, including SSIDs, MAC filtering, and staff network access.",
+        "Configure and maintain Aruba 505 wireless access points, including SSIDs, MAC filtering, and staff network access.",
         "Troubleshoot network connectivity and Wi-Fi coverage issues.",
         "Monitor server jobs for price updates and transaction transfers to head office.",
         "Support POS updates and troubleshooting.",
