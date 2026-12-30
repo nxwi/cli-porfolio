@@ -63,6 +63,12 @@ const GUILink = styled.a`
   }
 `;
 
+const Disclaimer = styled.div`
+  color: ${({ theme }) => theme.colors.text[300]};
+  font-size: 0.8rem;
+  line-height: 1.4;
+`;
+
 const InteractiveHelp = styled.span`
   color: ${({ theme }) => theme.colors.primary};
   text-decoration: none;
@@ -96,6 +102,11 @@ const Welcome: React.FC<WelcomeProps> = ({ onHelpClick }) => {
             Hey, I&apos;m Naswih. I build networks, troubleshoot problems, and occasionally break things just to understand how they work.
           </div>
           <div>Welcome to my interactive portfolio.</div>
+          <Disclaimer>
+            Note: this site records your visit (IP address, approximate location, browser, screen size)
+            and the commands you use. Running <b>scan</b> also sends everything it shows you — including
+            device, network and browser details — straight to the site owner.
+          </Disclaimer>
           <Separator>----</Separator>
           <div>
             This is my main portfolio site:{" "}

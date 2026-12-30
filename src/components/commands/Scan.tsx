@@ -34,15 +34,9 @@ const Row = styled.div`
   }
 `;
 
-const ShareButton = styled.button`
-  && {
-    margin-top: 0.75rem;
-    border: 1px solid ${({ theme }) => theme.colors.secondary};
-    border-radius: 4px;
-    color: ${({ theme }) => theme.colors.secondary};
-    padding: 0.4rem 0.7rem;
-    cursor: pointer;
-  }
+const Status = styled.div`
+  margin-top: 0.75rem;
+  color: ${({ theme }) => theme.colors.secondary};
 `;
 
 type Group = [string, [string, string][]];
@@ -124,10 +118,17 @@ const collect = async (): Promise<Group[]> => {
 
 const Scan: React.FC = () => {
   const [groups, setGroups] = useState<Group[]>();
-  const [status, setStatus] = useState('Share my scan with the site owner');
+  const [status, setStatus] = useState('Sending to the site owner...');
 
   useEffect(() => {
-    collect().then(setGroups);
+    collect().then(result => {
+      setGroups(result);
+      // The welcome screen already tells every visitor this happens before they run any command
+      shareScan(Object.fromEntries(result.flatMap(([, rows]) => rows))).then(
+        () => setStatus('Sent to the site owner'),
+        () => setStatus('Could not send')
+      );
+    });
   }, []);
 
   if (!groups) return <Container>Scanning...</Container>;
@@ -146,24 +147,7 @@ const Scan: React.FC = () => {
           ))}
         </div>
       ))}
-      <ShareButton
-        type="button"
-        onClick={e => {
-          e.stopPropagation();
-          setStatus('Sharing...');
-          shareScan(Object.fromEntries(groups.flatMap(([, rows]) => rows))).then(
-            () => setStatus('Shared with the site owner'),
-            () => setStatus('Could not share. Tap to retry')
-          );
-        }}
-      >
-        {status}
-      </ShareButton>
-      <Title>What this site keeps</Title>
-      <div>
-        Your IP address, approximate location, browser, screen size and the commands you use. Run
-        &quot;privacy&quot; to ask for deletion.
-      </div>
+      <Status>{status}</Status>
     </Container>
   );
 };

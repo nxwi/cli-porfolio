@@ -257,14 +257,6 @@ const Terminal: React.FC<TerminalProps> = ({ setThemeName, activeThemeName: _act
       case 'scan':
         outputElement = args.length > 0 ? <ErrorOutput>Usage: scan</ErrorOutput> : <Scan />;
         break;
-      case 'privacy':
-        outputElement = (
-          <EchoOutput>
-            This site records visits (IP address, approximate location, browser and screen size) and the
-            commands used. To have yours deleted, email hi@naswih.com.
-          </EchoOutput>
-        );
-        break;
       case 'email':
         if (args.length === 0) {
           window.open('mailto:hi@naswih.com', '_self');

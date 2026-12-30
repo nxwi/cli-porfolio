@@ -63,7 +63,6 @@ export const commandsList = [
   { cmd: "leadership", desc: "leadership & community roles", tab: 1 },
   { cmd: "learning", desc: "ongoing learning and labs", tab: 2 },
   { cmd: "ls", desc: "list directory contents", tab: 5 },
-  { cmd: "privacy", desc: "what this site records", tab: 3 },
   { cmd: "projects", desc: "infrastructure & web projects", tab: 2 },
   { cmd: "pwd", desc: "print current working directory", tab: 5 },
   { cmd: "resume", desc: "open or download resume", tab: 3 },
