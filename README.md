@@ -8,20 +8,26 @@ Live site: [cli.naswih.com](https://cli.naswih.com)
 
 ## Features
 
+- Tap buttons for visitors who would rather not type
+- A cat sitting on a network switch (on wider screens), drawn as SVG
+- Theme choice is remembered between visits
 - Interactive terminal UI with command history (`↑` / `↓`), `Tab` autocomplete, `Ctrl + L` clear, and `Ctrl + C` cancel
 - Custom portfolio commands:
   - `about` — Background and current role
   - `experience` — Work experience across retail, hospitality, and healthcare IT
   - `skills` — Networking, security, infrastructure, systems, and cloud/automation skills
   - `projects` — Infrastructure deployments and web/automation projects
-  - `education` — Academic background and labs
-  - `learning` — Active learning areas (AZ-104, Linux, DevOps)
+  - `education` — Academic background
+  - `learning` — Active learning areas (AZ-104, Linux, cloud, Python)
   - `awards` — Meta Spark AR Effects awards
   - `certs` — Certifications
   - `leadership` — Leadership and community roles
   - `contact` — Contact info and open opportunities
   - `socials` — LinkedIn, GitHub, and portfolio links
-  - `themes` — Switch between 7 terminal color themes
+  - `themes` — Switch between 7 themes: `dark`, `light`, `blue-matrix`, `espresso`, `green-goblin`, `ubuntu`, `pink` (e.g. `themes set ubuntu`)
+  - `resume` — Download the résumé
+  - `email` — Write to me
+  - `ls`, `cat` — Browse the content like files
   - `help`, `shortcuts`, `time`, `gui`, `welcome`, `whoami`, `pwd`, `echo`, `history`, `clear`
 
 ---
@@ -51,6 +57,15 @@ Live site: [cli.naswih.com](https://cli.naswih.com)
    ```bash
    npm run build
    ```
+
+---
+
+## Project Structure
+
+- `src/components/Terminal.tsx` — Command handling and quick buttons
+- `src/components/commands/` — One component per command
+- `src/components/CatArt.tsx` — The welcome art
+- `src/styles/theme.ts` — Colour themes
 
 ---
 
