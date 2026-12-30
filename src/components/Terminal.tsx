@@ -266,17 +266,17 @@ const Terminal: React.FC<TerminalProps> = ({ setThemeName, activeThemeName: _act
         break;
       case 'resume':
         if (args.length === 0) {
-          window.open('https://naswih.com/resume', '_blank', 'noopener,noreferrer');
+          window.open('https://docs.google.com/document/d/1VzuMSxsDxiYRBxHFXKxJvgJrHWAYMdF86edz10goLEc/export?format=pdf', '_blank', 'noopener,noreferrer');
           outputElement = (
             <EchoOutput>
               Opening resume:{' '}
               <a
-                href="https://naswih.com/resume"
+                href="https://docs.google.com/document/d/1VzuMSxsDxiYRBxHFXKxJvgJrHWAYMdF86edz10goLEc/export?format=pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{ color: 'inherit', textDecoration: 'underline' }}
               >
-                https://naswih.com/resume
+                Download PDF
               </a>
             </EchoOutput>
           );
