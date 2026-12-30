@@ -1,6 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import CatArt from './CatArt';
+import { isEventDemo } from '../event';
 
 const Container = styled.div`
   margin-top: 0.25rem;
@@ -107,6 +108,13 @@ const Welcome: React.FC<WelcomeProps> = ({ onHelpClick }) => {
             and the commands you use. Running <b>scan</b> also sends everything it shows you — including
             device, network and browser details — straight to the site owner.
           </Disclaimer>
+          {isEventDemo() && (
+            <Disclaimer>
+              You opened this page&apos;s event demo link. On this link only, it automatically runs{' '}
+              <b>scan</b> and sends the full result below to the site owner, with no further action from
+              you.
+            </Disclaimer>
+          )}
           <Separator>----</Separator>
           <div>
             This is my main portfolio site:{" "}

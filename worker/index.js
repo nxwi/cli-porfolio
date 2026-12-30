@@ -131,10 +131,36 @@ async function show(request, env, url) {
   });
 }
 
+// Compares two strings without revealing by how much, or how fast, they differ
+function timingSafeEqual(a, b) {
+  const x = new TextEncoder().encode(a);
+  const y = new TextEncoder().encode(b);
+  if (x.length !== y.length) return false;
+  let diff = 0;
+  for (let i = 0; i < x.length; i++) diff |= x[i] ^ y[i];
+  return diff === 0;
+}
+
+// Only this function ever sees EVENT_DEMO_KEY; the page the browser gets back
+// says just true or false, so the secret cannot be read from the response,
+// the bundle, or the repo.
+async function servePage(request, env, url) {
+  const response = await env.ASSETS.fetch(request);
+  const token = url.searchParams.get('demo');
+  if (!env.EVENT_DEMO_KEY || !token || !timingSafeEqual(token, env.EVENT_DEMO_KEY)) return response;
+  if (!response.headers.get('content-type')?.includes('text/html')) return response;
+
+  const html = (await response.text()).replace('<!--EVENT_DEMO-->', '<script>window.__EVENT_DEMO__=true</script>');
+  const headers = new Headers(response.headers);
+  headers.set('Cache-Control', 'no-store');
+  return new Response(html, { status: response.status, headers });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/history') return show(request, env, url);
+    if (url.pathname === '/' || url.pathname === '/index.html') return servePage(request, env, url);
     // Tells the visitor their own network details for the scan command; saves nothing
     if (url.pathname === '/me') {
       const cf = request.cf ?? {};
