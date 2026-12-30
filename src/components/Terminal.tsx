@@ -106,7 +106,7 @@ const QuickButton = styled.button`
   }
 `;
 
-const quickCommands = ['scan', 'about', 'experience', 'skills', 'projects', 'certs', 'resume', 'contact', 'help'];
+const quickCommands = ['about', 'experience', 'skills', 'projects', 'certs', 'resume', 'contact', 'help', 'scan'];
 
 const PromptPrefixComponent: React.FC = () => (
   <PromptPrefix>
